@@ -1,0 +1,24 @@
+# Data files
+data/raw/*
+data/processed/*
+
+# Results
+results/*
+
+# Logs
+logs/*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+
+# Environment
+.env
+
+# OS files
+.DS_Store
