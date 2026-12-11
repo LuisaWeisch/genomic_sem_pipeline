@@ -1,0 +1,48 @@
+*********************************************************************
+* LD Score Regression (LDSC)
+* Version 1.0.1
+* (C) 2014-2019 Brendan Bulik-Sullivan and Hilary Finucane
+* Broad Institute of MIT and Harvard / MIT Department of Mathematics
+* GNU General Public License v3
+*********************************************************************
+Call: 
+./munge_sumstats.py \
+--out data/munging/migraine_aura \
+--merge-alleles data/reference/eur_w_ld_chr/w_hm3.snplist \
+--sumstats data/preprocessed/migraine_aura.tsv.gz 
+
+Interpreting column names as follows:
+N_CAS:	Number of cases
+A1:	Allele 1, interpreted as ref allele for signed sumstat.
+P:	p-Value
+FRQ:	Allele frequency
+A2:	Allele 2, interpreted as non-ref allele for signed sumstat.
+SNP:	Variant ID (e.g., rs number)
+N_CON:	Number of controls
+OR:	Odds ratio (1 --> no effect; above 1 --> A1 is risk increasing)
+
+Reading list of SNPs for allele merge from data/reference/eur_w_ld_chr/w_hm3.snplist
+Read 1217311 SNPs for allele merge.
+Reading sumstats from data/preprocessed/migraine_aura.tsv.gz into memory 5000000 SNPs at a time.
+Read 84917147 SNPs from --sumstats file.
+Removed 53666742 SNPs not in --merge-alleles.
+Removed 30026549 SNPs with missing values.
+Removed 0 SNPs with INFO <= 0.9.
+Removed 43911 SNPs with MAF <= 0.01.
+Removed 0 SNPs with out-of-bounds p-values.
+Removed 318 variants that were not SNPs or were strand-ambiguous.
+1179627 SNPs remain.
+Removed 387 SNPs with duplicated rs numbers (1179240 SNPs remain).
+Removed 0 SNPs with N < 902080.0 (1179240 SNPs remain).
+Median value of OR was 0.9999, which seems sensible.
+Removed 212 SNPs whose alleles did not match --merge-alleles (1179028 SNPs remain).
+Writing summary statistics for 1217311 SNPs (1179028 with nonmissing beta) to data/munging/migraine_aura.sumstats.gz.
+
+Metadata:
+Mean chi^2 = 1.126
+Lambda GC = 1.112
+Max chi^2 = 31.354
+3 Genome-wide significant SNPs (some may have been removed by filtering).
+
+Conversion finished at Mon Jul 27 23:23:20 2026
+Total time elapsed: 4.0m:46.43s

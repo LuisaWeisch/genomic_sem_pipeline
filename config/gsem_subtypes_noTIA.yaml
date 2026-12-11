@@ -1,0 +1,67 @@
+# Genomic SEM: migraine subtypes vs ischaemic stroke SUBTYPES, without TIA
+#
+# Same as config/gsem_subtypes.yaml, but TIA is left out. In that run TIA had
+# a standardized loading > 1 (Heywood case) and was the only vascular trait
+# with a clear rg with MA (0.38; MA-CES/SVS/LAS are all ~0). This run shows
+# whether the MA -> vascular link holds for the stroke subtypes on their own.
+#
+# Run from the project root:
+#   Rscript scripts/genomicSEM.R config/gsem_subtypes_noTIA.yaml
+
+genomic_sem:
+  traits:
+    - migraine_aura
+    - migraine_without_aura
+    - cardioembolic_stroke
+    - small_vessel_stroke
+    - large_artery_stroke
+
+  stand: true
+
+  analysis:
+    type: genetic_correlations
+    output_prefix: subtypes_noTIA_migraine_rg
+    output_dir: data/gsem/subtypes_noTIA
+    model_dir: outputs/gsem_models_subtypes_noTIA
+    log_file: data/gsem/subtypes_noTIA/subtypes_noTIA_migraine_models.log
+
+  trait_labels:
+    migraine_aura: MA
+    migraine_without_aura: MO
+    cardioembolic_stroke: CES
+    small_vessel_stroke: SVS
+    large_artery_stroke: LAS
+
+  # ---------------------------------------------------------------------------
+  # Models (lavaan syntax), fitted with std.lv = TRUE.
+  # Degrees of freedom: S has 15 unique values (5 h2 + 10 covariances).
+  # The vascular factor now has only three indicators, two of them with weak
+  # h2 (SVS z = 3.2, LAS z = 2.8), so expect large SEs.
+  # ---------------------------------------------------------------------------
+
+  # Model 1: one common genetic factor behind all five traits.  df = 5
+  model1: |
+    F =~ ma + mo + ces + svs + las
+
+  # Model 2: a migraine factor and a vascular factor that may correlate.  df = 5
+  model2: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ ces + svs + las
+    Migraine ~~ Vascular
+
+  # Model 3: as model 2, plus MA also loads on the vascular factor.  df = 4
+  model3: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ ces + svs + las + ma
+    Migraine ~~ Vascular
+
+  # Model 4: MA cross-loads, factors uncorrelated (main hypothesis).  df = 5
+  model4: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ ces + svs + las + ma
+    Migraine ~~ 0*Vascular
+
+  # If a model gives a negative residual variance (Heywood case), constrain it,
+  # e.g. for SVS:
+  #   svs ~~ s*svs
+  #   s > 0.001

@@ -1,0 +1,21 @@
+Multivariate ld-score regression of 1 traits (factor_Migraine.sumstats.gz) began at: 2026-10-17 12:42:58.821277
+Reading in LD scores
+Read in summary statistics [1/1] from: factor_Migraine.sumstats.gz
+Out of 1121707 SNPs, 1121707 remain after merging with LD-score files
+Removing 3 SNPs with Chi^2 > 80; 1121704 remain
+          
+Estimating heritability [1/1] for: factor_Migraine.sumstats.gz
+Heritability Results for trait: factor_Migraine.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1371
+Lambda GC: 1.1154
+Intercept: 1.0081 (0.0074)
+Ratio: 0.059 (0.0539)
+Total Observed Scale h2: 1.9666 (0.1767)
+h2 Z: 11.1
+     
+      
+Genetic Correlation Results
+     
+LDSC finished running at 2026-10-17 12:45:57.298745
+Running LDSC for all files took 2 minutes and 58 seconds
+     

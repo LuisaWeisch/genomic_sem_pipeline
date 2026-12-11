@@ -1,0 +1,411 @@
+Multivariate ld-score regression of 7 traits (./data/munging/migraine_aura.sumstats.gz ./data/munging/migraine_without_aura.sumstats.gz ./data/munging/ischemic_stroke.sumstats.gz ./data/munging/cardioembolic_stroke.sumstats.gz ./data/munging/small_vessel_stroke.sumstats.gz ./data/munging/large_artery_stroke.sumstats.gz ./data/munging/transient_ischemic_attack.sumstats.gz) began at: 2026-10-22 08:11:58.669386
+Reading in LD scores
+Read in summary statistics [1/7] from: ./data/munging/migraine_aura.sumstats.gz
+Out of 1179028 SNPs, 1172617 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1353.12; 1172617 remain
+Read in summary statistics [2/7] from: ./data/munging/migraine_without_aura.sumstats.gz
+Out of 1179015 SNPs, 1172608 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1342.465; 1172608 remain
+Read in summary statistics [3/7] from: ./data/munging/ischemic_stroke.sumstats.gz
+Out of 1179338 SNPs, 1173294 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1296.908; 1173294 remain
+Read in summary statistics [4/7] from: ./data/munging/cardioembolic_stroke.sumstats.gz
+Out of 1159675 SNPs, 1156299 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1245.608; 1156299 remain
+Read in summary statistics [5/7] from: ./data/munging/small_vessel_stroke.sumstats.gz
+Out of 1121735 SNPs, 1118983 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1241.619; 1118983 remain
+Read in summary statistics [6/7] from: ./data/munging/large_artery_stroke.sumstats.gz
+Out of 1108410 SNPs, 1105706 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1241.207; 1105706 remain
+Read in summary statistics [7/7] from: ./data/munging/transient_ischemic_attack.sumstats.gz
+Out of 1181665 SNPs, 1181665 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1332.453; 1181665 remain
+          
+Estimating heritability [1/28] for: ./data/munging/migraine_aura.sumstats.gz
+     
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/migraine_aura.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+     
+Heritability Results for trait: ./data/munging/migraine_aura.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1245
+Lambda GC: 1.1081
+Intercept: 1.0123 (0.0069)
+Ratio: 0.0985 (0.0556)
+Total Observed Scale h2: 0.0042 (5e-04)
+h2 Z: 9.08
+     
+Calculating genetic covariance [2/28] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/migraine_without_aura.sumstats.gz
+1172509 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/migraine_without_aura.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/migraine_without_aura.sumstats.gz
+Mean Z*Z: 0.1592
+Cross trait Intercept: 0.1057 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): 0.0021 (3e-04)
+g_cov Z: 7.43
+g_cov P-value: 1.0866e-13
+     
+Calculating genetic covariance [3/28] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/ischemic_stroke.sumstats.gz
+1167049 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/ischemic_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/ischemic_stroke.sumstats.gz
+Mean Z*Z: 0.0384
+Cross trait Intercept: 0.0184 (0.0055)
+Total Observed Scale Genetic Covariance (g_cov): 8e-04 (3e-04)
+g_cov Z: 2.37
+g_cov P-value: 0.017877
+     
+Calculating genetic covariance [4/28] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+1151529 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+Mean Z*Z: 0.0067
+Cross trait Intercept: 0.0093 (0.0054)
+Total Observed Scale Genetic Covariance (g_cov): -1e-04 (3e-04)
+g_cov Z: -0.3
+g_cov P-value: 0.76424
+     
+Calculating genetic covariance [5/28] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+1114479 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Z*Z: 0.0047
+Cross trait Intercept: 0.0043 (0.0053)
+Total Observed Scale Genetic Covariance (g_cov): 0 (3e-04)
+g_cov Z: -0.0497
+g_cov P-value: 0.96038
+     
+Calculating genetic covariance [6/28] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1101229 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: -0.0027
+Cross trait Intercept: -0.0012 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): -1e-04 (3e-04)
+g_cov Z: -0.211
+g_cov P-value: 0.83308
+     
+Calculating genetic covariance [7/28] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+1171459 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+Mean Z*Z: 0.0918
+Cross trait Intercept: 0.03 (0.0049)
+Total Observed Scale Genetic Covariance (g_cov): 0.0023 (3e-04)
+g_cov Z: 7.75
+g_cov P-value: 8.9848e-15
+          
+Estimating heritability [8/28] for: ./data/munging/migraine_without_aura.sumstats.gz
+     
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/migraine_without_aura.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+     
+Heritability Results for trait: ./data/munging/migraine_without_aura.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.0891
+Lambda GC: 1.0925
+Intercept: 1.0106 (0.0068)
+Ratio: 0.1187 (0.076)
+Total Observed Scale h2: 0.003 (4e-04)
+h2 Z: 7.38
+     
+Calculating genetic covariance [9/28] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/ischemic_stroke.sumstats.gz
+1167039 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/ischemic_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/ischemic_stroke.sumstats.gz
+Mean Z*Z: -0.0087
+Cross trait Intercept: 0.0075 (0.0046)
+Total Observed Scale Genetic Covariance (g_cov): -6e-04 (3e-04)
+g_cov Z: -2.23
+g_cov P-value: 0.02563
+     
+Calculating genetic covariance [10/28] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+1151522 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+Mean Z*Z: -0.0108
+Cross trait Intercept: -9e-04 (0.005)
+Total Observed Scale Genetic Covariance (g_cov): -4e-04 (3e-04)
+g_cov Z: -1.25
+g_cov P-value: 0.21288
+     
+Calculating genetic covariance [11/28] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+1114468 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Z*Z: -0.0126
+Cross trait Intercept: -4e-04 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): -5e-04 (3e-04)
+g_cov Z: -1.8
+g_cov P-value: 0.072047
+     
+Calculating genetic covariance [12/28] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1101219 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: -0.021
+Cross trait Intercept: -0.0068 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): -5e-04 (3e-04)
+g_cov Z: -1.83
+g_cov P-value: 0.066998
+     
+Calculating genetic covariance [13/28] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+1171448 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+Mean Z*Z: 0.0223
+Cross trait Intercept: 0.0203 (0.0049)
+Total Observed Scale Genetic Covariance (g_cov): 2e-04 (3e-04)
+g_cov Z: 0.602
+g_cov P-value: 0.54694
+          
+Estimating heritability [14/28] for: ./data/munging/ischemic_stroke.sumstats.gz
+     
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/ischemic_stroke.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+     
+Heritability Results for trait: ./data/munging/ischemic_stroke.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.2282
+Lambda GC: 1.1907
+Intercept: 1.0701 (0.0068)
+Ratio: 0.3072 (0.03)
+Total Observed Scale h2: 0.0063 (5e-04)
+h2 Z: 12.9
+     
+Calculating genetic covariance [15/28] for traits: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+1156111 SNPs remain after merging ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+Mean Z*Z: 0.5559
+Cross trait Intercept: 0.4571 (0.0053)
+Total Observed Scale Genetic Covariance (g_cov): 0.0039 (4e-04)
+g_cov Z: 10.5
+g_cov P-value: 7.3926e-26
+     
+Calculating genetic covariance [16/28] for traits: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+1118804 SNPs remain after merging ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Z*Z: 0.4652
+Cross trait Intercept: 0.3807 (0.0055)
+Total Observed Scale Genetic Covariance (g_cov): 0.0033 (3e-04)
+g_cov Z: 9.59
+g_cov P-value: 9.1854e-22
+     
+Calculating genetic covariance [17/28] for traits: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1105546 SNPs remain after merging ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: 0.4234
+Cross trait Intercept: 0.3539 (0.0058)
+Total Observed Scale Genetic Covariance (g_cov): 0.0028 (3e-04)
+g_cov Z: 8.4
+g_cov P-value: 4.6324e-17
+     
+Calculating genetic covariance [18/28] for traits: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+1172425 SNPs remain after merging ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/ischemic_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+Mean Z*Z: 0.2346
+Cross trait Intercept: 0.084 (0.0056)
+Total Observed Scale Genetic Covariance (g_cov): 0.0058 (4e-04)
+g_cov Z: 14.2
+g_cov P-value: 5.8265e-46
+          
+Estimating heritability [19/28] for: ./data/munging/cardioembolic_stroke.sumstats.gz
+     
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/cardioembolic_stroke.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+     
+Heritability Results for trait: ./data/munging/cardioembolic_stroke.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1367
+Lambda GC: 1.1143
+Intercept: 1.0589 (0.0068)
+Ratio: 0.4308 (0.0501)
+Total Observed Scale h2: 0.0031 (5e-04)
+h2 Z: 6.33
+     
+Calculating genetic covariance [20/28] for traits: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+1118907 SNPs remain after merging ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Z*Z: 0.1411
+Cross trait Intercept: 0.1212 (0.0052)
+Total Observed Scale Genetic Covariance (g_cov): 8e-04 (3e-04)
+g_cov Z: 3.09
+g_cov P-value: 0.0020337
+     
+Calculating genetic covariance [21/28] for traits: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1105621 SNPs remain after merging ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: 0.1734
+Cross trait Intercept: 0.1533 (0.0056)
+Total Observed Scale Genetic Covariance (g_cov): 9e-04 (3e-04)
+g_cov Z: 2.81
+g_cov P-value: 0.0049498
+     
+Calculating genetic covariance [22/28] for traits: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+1155463 SNPs remain after merging ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+Mean Z*Z: 0.0706
+Cross trait Intercept: 0.0083 (0.0055)
+Total Observed Scale Genetic Covariance (g_cov): 0.0024 (4e-04)
+g_cov Z: 6.64
+g_cov P-value: 3.0794e-11
+          
+Estimating heritability [23/28] for: ./data/munging/small_vessel_stroke.sumstats.gz
+     
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/small_vessel_stroke.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+     
+Heritability Results for trait: ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1096
+Lambda GC: 1.0987
+Intercept: 1.0765 (0.007)
+Ratio: 0.6973 (0.0634)
+Total Observed Scale h2: 0.0013 (4e-04)
+h2 Z: 3.2
+     
+Calculating genetic covariance [24/28] for traits: ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1100272 SNPs remain after merging ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: 0.161
+Cross trait Intercept: 0.1422 (0.0053)
+Total Observed Scale Genetic Covariance (g_cov): 7e-04 (3e-04)
+g_cov Z: 2.7
+g_cov P-value: 0.0070367
+     
+Calculating genetic covariance [25/28] for traits: ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+1118215 SNPs remain after merging ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+Mean Z*Z: 0.0835
+Cross trait Intercept: 0.0059 (0.0056)
+Total Observed Scale Genetic Covariance (g_cov): 0.003 (3e-04)
+g_cov Z: 8.78
+g_cov P-value: 1.6309e-18
+          
+Estimating heritability [26/28] for: ./data/munging/large_artery_stroke.sumstats.gz
+     
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/large_artery_stroke.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+     
+Heritability Results for trait: ./data/munging/large_artery_stroke.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1118
+Lambda GC: 1.1112
+Intercept: 1.0836 (0.0073)
+Ratio: 0.7477 (0.0652)
+Total Observed Scale h2: 0.0012 (4e-04)
+h2 Z: 2.8
+     
+Calculating genetic covariance [27/28] for traits: ./data/munging/large_artery_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+1104975 SNPs remain after merging ./data/munging/large_artery_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/large_artery_stroke.sumstats.gz and ./data/munging/transient_ischemic_attack.sumstats.gz
+Mean Z*Z: 0.0723
+Cross trait Intercept: 0.0085 (0.0056)
+Total Observed Scale Genetic Covariance (g_cov): 0.0025 (3e-04)
+g_cov Z: 7.79
+g_cov P-value: 6.84e-15
+          
+Estimating heritability [28/28] for: ./data/munging/transient_ischemic_attack.sumstats.gz
+     
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/transient_ischemic_attack.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+     
+Heritability Results for trait: ./data/munging/transient_ischemic_attack.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.2813
+Lambda GC: 1.263
+Intercept: 1.0543 (0.0075)
+Ratio: 0.193 (0.0268)
+Total Observed Scale h2: 0.0087 (5e-04)
+h2 Z: 16.6
+     
+      
+Liability Scale Results
+     
+Liability scale results for: ma
+Total Liability Scale h2: 0.0733 (0.0081)
+Total Liability Scale Genetic Covariance between ma and mo: 0.0469 (0.0063)
+     
+Total Liability Scale Genetic Covariance between ma and is: 0.0061 (0.0026)
+     
+Total Liability Scale Genetic Covariance between ma and ces: -0.0014 (0.0047)
+     
+Total Liability Scale Genetic Covariance between ma and svs: -3e-04 (0.0055)
+     
+Total Liability Scale Genetic Covariance between ma and las: -0.0012 (0.0057)
+     
+Total Liability Scale Genetic Covariance between ma and tia: 0.0186 (0.0024)
+     
+     
+Liability scale results for: mo
+Total Liability Scale h2: 0.0856 (0.0116)
+Total Liability Scale Genetic Covariance between mo and is: -0.0063 (0.0028)
+     
+Total Liability Scale Genetic Covariance between mo and ces: -0.0069 (0.0055)
+     
+Total Liability Scale Genetic Covariance between mo and svs: -0.0118 (0.0066)
+     
+Total Liability Scale Genetic Covariance between mo and las: -0.0131 (0.0071)
+     
+Total Liability Scale Genetic Covariance between mo and tia: 0.0019 (0.0031)
+     
+     
+Liability scale results for: is
+Total Liability Scale h2: 0.0225 (0.0017)
+Total Liability Scale Genetic Covariance between is and ces: 0.0271 (0.0026)
+     
+Total Liability Scale Genetic Covariance between is and svs: 0.0289 (0.003)
+     
+Total Liability Scale Genetic Covariance between is and las: 0.0251 (0.003)
+     
+Total Liability Scale Genetic Covariance between is and tia: 0.0216 (0.0015)
+     
+     
+Liability scale results for: ces
+Total Liability Scale h2: 0.0414 (0.0065)
+Total Liability Scale Genetic Covariance between ces and svs: 0.0135 (0.0044)
+     
+Total Liability Scale Genetic Covariance between ces and las: 0.0149 (0.0053)
+     
+Total Liability Scale Genetic Covariance between ces and tia: 0.017 (0.0026)
+     
+     
+Liability scale results for: svs
+Total Liability Scale h2: 0.0264 (0.0082)
+Total Liability Scale Genetic Covariance between svs and las: 0.0159 (0.0059)
+     
+Total Liability Scale Genetic Covariance between svs and tia: 0.0268 (0.0031)
+     
+     
+Liability scale results for: las
+Total Liability Scale h2: 0.0254 (0.0091)
+Total Liability Scale Genetic Covariance between las and tia: 0.0228 (0.0029)
+     
+     
+Liability scale results for: tia
+Total Liability Scale h2: 0.033 (0.002)
+     
+      
+Genetic Correlation Results
+Genetic Correlation between ma and mo: 0.5926 (0.0798)
+     
+Genetic Correlation between ma and is: 0.1495 (0.0631)
+     
+Genetic Correlation between ma and ces: -0.0259 (0.0862)
+     
+Genetic Correlation between ma and svs: -0.0062 (0.1257)
+     
+Genetic Correlation between ma and las: -0.0277 (0.1316)
+     
+Genetic Correlation between ma and tia: 0.3787 (0.0488)
+     
+Genetic Correlation between mo and is: -0.1447 (0.0648)
+     
+Genetic Correlation between mo and ces: -0.1153 (0.0926)
+     
+Genetic Correlation between mo and svs: -0.248 (0.1379)
+     
+Genetic Correlation between mo and las: -0.2805 (0.1532)
+     
+Genetic Correlation between mo and tia: 0.0352 (0.0585)
+     
+Genetic Correlation between is and ces: 0.89 (0.0846)
+     
+Genetic Correlation between is and svs: 1.1851 (0.1236)
+     
+Genetic Correlation between is and las: 1.0522 (0.1253)
+     
+Genetic Correlation between is and tia: 0.7932 (0.0557)
+     
+Genetic Correlation between ces and svs: 0.4093 (0.1327)
+     
+Genetic Correlation between ces and las: 0.4596 (0.1635)
+     
+Genetic Correlation between ces and tia: 0.4597 (0.0692)
+     
+Genetic Correlation between svs and las: 0.6134 (0.2276)
+     
+Genetic Correlation between svs and tia: 0.9083 (0.1034)
+     
+Genetic Correlation between las and tia: 0.7864 (0.101)
+     
+     
+LDSC finished running at 2026-10-22 08:12:27.662066
+Running LDSC for all files took 0 minutes and 28 seconds
+     

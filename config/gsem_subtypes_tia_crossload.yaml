@@ -1,0 +1,73 @@
+# Genomic SEM: TIA cross-loads on the MIGRAINE factor (stroke-subtype set)
+#
+# Same traits as config/gsem_subtypes.yaml (IS replaced by CES/SVS/LAS).
+# Question: instead of MA cross-loading on the Vascular factor (models 3-7 in
+# gsem_subtypes.yaml), does TIA share genetics with the Migraine factor?
+# Motivated by the 2-factor EFA of the rg matrix
+# (results/ldsc_all_traits/efa_loadings_2F.csv): TIA loads 0.30 on the
+# migraine factor, MA only 0.12 on the vascular factor, factor r = -0.03.
+#
+#   Rscript scripts/genomicSEM.R config/gsem_subtypes_tia_crossload.yaml
+#
+# Own output folders, so data/gsem/subtypes/ and outputs/gsem_models_subtypes/
+# are not touched. S and V are the same as in gsem_subtypes.yaml, so chisq/AIC
+# can be compared with outputs/gsem_models_subtypes/model_fit_comparison.csv.
+
+genomic_sem:
+  traits:
+    - migraine_aura
+    - migraine_without_aura
+    - cardioembolic_stroke
+    - small_vessel_stroke
+    - large_artery_stroke
+    - transient_ischemic_attack
+
+  stand: true
+
+  analysis:
+    type: genetic_correlations
+    output_prefix: subtypes_tia_crossload_rg
+    output_dir: data/gsem/subtypes_tia_crossload
+    model_dir: outputs/gsem_models_subtypes_tia_crossload
+    log_file: data/gsem/subtypes_tia_crossload/subtypes_tia_crossload_models.log
+
+  trait_labels:
+    migraine_aura: MA
+    migraine_without_aura: MO
+    cardioembolic_stroke: CES
+    small_vessel_stroke: SVS
+    large_artery_stroke: LAS
+    transient_ischemic_attack: TIA
+
+  # ---------------------------------------------------------------------------
+  # S has 21 unique values. TIA residual kept > 0, as in models 5-7 of
+  # gsem_subtypes.yaml (TIA was a Heywood case before).
+  # ---------------------------------------------------------------------------
+
+  # Model 1: TIA cross-loads on Migraine, factors uncorrelated.
+  # The ONLY bridge between migraine and stroke genetics runs through TIA;
+  # MA/MO-CES/SVS/LAS rg are predicted to be 0.  df = 9
+  model1: |
+    Migraine =~ a*ma + a*mo + tia
+    Vascular =~ ces + svs + las + tia
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  # Model 2: as model 1, factors may correlate.  df = 8
+  model2: |
+    Migraine =~ a*ma + a*mo + tia
+    Vascular =~ ces + svs + las + tia
+    Migraine ~~ Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  # Model 3: both bridges: TIA on Migraine AND MA on Vascular, uncorrelated.
+  # Tells whether the MA cross-loading (model5 in gsem_subtypes.yaml) is still
+  # needed once TIA loads on Migraine.  df = 8
+  model3: |
+    Migraine =~ a*ma + a*mo + tia
+    Vascular =~ ces + svs + las + tia + ma
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    r > 0.001

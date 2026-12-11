@@ -1,0 +1,11 @@
+name: gsem
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=2.7
+  - pip
+  - pandas
+  - pyyaml
+  - pip:
+      - snakemake

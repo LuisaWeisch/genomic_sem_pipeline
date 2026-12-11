@@ -1,0 +1,21 @@
+Multivariate ld-score regression of 1 traits (factor_Vascular.sumstats.gz) began at: 2026-10-17 12:46:17.749739
+Reading in LD scores
+Read in summary statistics [1/1] from: factor_Vascular.sumstats.gz
+Out of 1121707 SNPs, 1121707 remain after merging with LD-score files
+Removing 19 SNPs with Chi^2 > 80; 1121688 remain
+          
+Estimating heritability [1/1] for: factor_Vascular.sumstats.gz
+Heritability Results for trait: factor_Vascular.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.3097
+Lambda GC: 1.2583
+Intercept: 1.0039 (0.0093)
+Ratio: 0.0127 (0.0299)
+Total Observed Scale h2: 2.4759 (0.1401)
+h2 Z: 17.7
+     
+      
+Genetic Correlation Results
+     
+LDSC finished running at 2026-10-17 12:46:21.224421
+Running LDSC for all files took 0 minutes and 3 seconds
+     

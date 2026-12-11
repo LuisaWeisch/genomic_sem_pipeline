@@ -1,0 +1,681 @@
+Writing Genomic SEM log to: ./data/gsem/subtypes_noTIA/subtypes_noTIA_migraine_models.log
+$migraine_aura
+$migraine_aura$file
+[1] "./data/raw/Migraine_with_aura.cl.txt.gz"
+
+$migraine_aura$munged_file
+[1] "data/munging/migraine_aura.sumstats.gz"
+
+$migraine_aura$gsem_name
+[1] "ma"
+
+$migraine_aura$type
+[1] "binary"
+
+$migraine_aura$ncase
+[1] 16603
+
+$migraine_aura$ncontrol
+[1] 1336517
+
+$migraine_aura$prevalence
+[1] 0.05
+
+$migraine_aura$ancestry
+[1] "EUR"
+
+$migraine_aura$column_map
+$migraine_aura$column_map$A2
+[1] "OA"
+
+$migraine_aura$column_map$FRQ
+[1] "EAFrq"
+
+
+
+$migraine_without_aura
+$migraine_without_aura$file
+[1] "./data/raw/Migraine_without_aura.cl.txt.gz"
+
+$migraine_without_aura$munged_file
+[1] "data/munging/migraine_without_aura.sumstats.gz"
+
+$migraine_without_aura$gsem_name
+[1] "mo"
+
+$migraine_without_aura$type
+[1] "binary"
+
+$migraine_without_aura$ncase
+[1] 11718
+
+$migraine_without_aura$ncontrol
+[1] 1330747
+
+$migraine_without_aura$prevalence
+[1] 0.08
+
+$migraine_without_aura$ancestry
+[1] "EUR"
+
+$migraine_without_aura$column_map
+$migraine_without_aura$column_map$A2
+[1] "OA"
+
+$migraine_without_aura$column_map$FRQ
+[1] "EAFrq"
+
+
+
+$cardioembolic_stroke
+$cardioembolic_stroke$file
+[1] "./data/raw/GCST90104541_CES_EU.h.tsv.gz"
+
+$cardioembolic_stroke$munged_file
+[1] "data/munging/cardioembolic_stroke.sumstats.gz"
+
+$cardioembolic_stroke$gsem_name
+[1] "ces"
+
+$cardioembolic_stroke$type
+[1] "binary"
+
+$cardioembolic_stroke$ncase
+[1] 10804
+
+$cardioembolic_stroke$ncontrol
+[1] 1234804
+
+$cardioembolic_stroke$prevalence
+[1] 0.004
+
+$cardioembolic_stroke$ancestry
+[1] "EUR"
+
+$cardioembolic_stroke$column_map
+$cardioembolic_stroke$column_map$FRQ
+[1] "effect_allele_frequency"
+
+
+
+$small_vessel_stroke
+$small_vessel_stroke$file
+[1] "./data/raw/GCST90104543_SVS_EU.h.tsv.gz"
+
+$small_vessel_stroke$munged_file
+[1] "data/munging/small_vessel_stroke.sumstats.gz"
+
+$small_vessel_stroke$gsem_name
+[1] "svs"
+
+$small_vessel_stroke$type
+[1] "binary"
+
+$small_vessel_stroke$ncase
+[1] 6811
+
+$small_vessel_stroke$ncontrol
+[1] 1234808
+
+$small_vessel_stroke$prevalence
+[1] 0.004
+
+$small_vessel_stroke$ancestry
+[1] "EUR"
+
+$small_vessel_stroke$column_map
+$small_vessel_stroke$column_map$FRQ
+[1] "effect_allele_frequency"
+
+
+
+$large_artery_stroke
+$large_artery_stroke$file
+[1] "./data/raw/GCST90104542_LAS_EU.h.tsv.gz"
+
+$large_artery_stroke$munged_file
+[1] "data/munging/large_artery_stroke.sumstats.gz"
+
+$large_artery_stroke$gsem_name
+[1] "las"
+
+$large_artery_stroke$type
+[1] "binary"
+
+$large_artery_stroke$ncase
+[1] 6399
+
+$large_artery_stroke$ncontrol
+[1] 1234808
+
+$large_artery_stroke$prevalence
+[1] 0.004
+
+$large_artery_stroke$ancestry
+[1] "EUR"
+
+$large_artery_stroke$column_map
+$large_artery_stroke$column_map$FRQ
+[1] "effect_allele_frequency"
+
+
+
+[1] "migraine_aura"         "migraine_without_aura" "cardioembolic_stroke" 
+[4] "small_vessel_stroke"   "large_artery_stroke"  
+Munged summary-statistic files:
+              trait_id gsem_name
+         migraine_aura        ma
+ migraine_without_aura        mo
+  cardioembolic_stroke       ces
+   small_vessel_stroke       svs
+   large_artery_stroke       las
+                                                                                 munged_file
+         ./data/munging/migraine_aura.sumstats.gz
+ ./data/munging/migraine_without_aura.sumstats.gz
+  ./data/munging/cardioembolic_stroke.sumstats.gz
+   ./data/munging/small_vessel_stroke.sumstats.gz
+   ./data/munging/large_artery_stroke.sumstats.gz
+ exists
+   TRUE
+   TRUE
+   TRUE
+   TRUE
+   TRUE
+Multivariate ld-score regression of 5 traits (./data/munging/migraine_aura.sumstats.gz ./data/munging/migraine_without_aura.sumstats.gz ./data/munging/cardioembolic_stroke.sumstats.gz ./data/munging/small_vessel_stroke.sumstats.gz ./data/munging/large_artery_stroke.sumstats.gz) began at: 2026-11-06 11:22:48.71699
+Reading in LD scores
+Read in summary statistics [1/5] from: ./data/munging/migraine_aura.sumstats.gz
+Out of 1179028 SNPs, 1172617 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1353.12; 1172617 remain
+Read in summary statistics [2/5] from: ./data/munging/migraine_without_aura.sumstats.gz
+Out of 1179015 SNPs, 1172608 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1342.465; 1172608 remain
+Read in summary statistics [3/5] from: ./data/munging/cardioembolic_stroke.sumstats.gz
+Out of 1159675 SNPs, 1156299 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1245.608; 1156299 remain
+Read in summary statistics [4/5] from: ./data/munging/small_vessel_stroke.sumstats.gz
+Out of 1121735 SNPs, 1118983 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1241.619; 1118983 remain
+Read in summary statistics [5/5] from: ./data/munging/large_artery_stroke.sumstats.gz
+Out of 1108410 SNPs, 1105706 remain after merging with LD-score files
+Removing 0 SNPs with Chi^2 > 1241.207; 1105706 remain
+Estimating heritability [1/15] for: ./data/munging/migraine_aura.sumstats.gz
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/migraine_aura.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+Heritability Results for trait: ./data/munging/migraine_aura.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1245
+Lambda GC: 1.1081
+Intercept: 1.0123 (0.0069)
+Ratio: 0.0985 (0.0556)
+Total Observed Scale h2: 0.0042 (5e-04)
+h2 Z: 9.08
+Calculating genetic covariance [2/15] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/migraine_without_aura.sumstats.gz
+1172509 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/migraine_without_aura.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/migraine_without_aura.sumstats.gz
+Mean Z*Z: 0.1592
+Cross trait Intercept: 0.1057 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): 0.0021 (3e-04)
+g_cov Z: 7.43
+g_cov P-value: 1.0866e-13
+Calculating genetic covariance [3/15] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+1151529 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+Mean Z*Z: 0.0067
+Cross trait Intercept: 0.0093 (0.0054)
+Total Observed Scale Genetic Covariance (g_cov): -1e-04 (3e-04)
+g_cov Z: -0.3
+g_cov P-value: 0.76424
+Calculating genetic covariance [4/15] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+1114479 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Z*Z: 0.0047
+Cross trait Intercept: 0.0043 (0.0053)
+Total Observed Scale Genetic Covariance (g_cov): 0 (3e-04)
+g_cov Z: -0.0497
+g_cov P-value: 0.96038
+Calculating genetic covariance [5/15] for traits: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1101229 SNPs remain after merging ./data/munging/migraine_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: -0.0027
+Cross trait Intercept: -0.0012 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): -1e-04 (3e-04)
+g_cov Z: -0.211
+g_cov P-value: 0.83308
+Estimating heritability [6/15] for: ./data/munging/migraine_without_aura.sumstats.gz
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/migraine_without_aura.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+Heritability Results for trait: ./data/munging/migraine_without_aura.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.0891
+Lambda GC: 1.0925
+Intercept: 1.0106 (0.0068)
+Ratio: 0.1187 (0.076)
+Total Observed Scale h2: 0.003 (4e-04)
+h2 Z: 7.38
+Calculating genetic covariance [7/15] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+1151522 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/cardioembolic_stroke.sumstats.gz
+Mean Z*Z: -0.0108
+Cross trait Intercept: -9e-04 (0.005)
+Total Observed Scale Genetic Covariance (g_cov): -4e-04 (3e-04)
+g_cov Z: -1.25
+g_cov P-value: 0.21288
+Calculating genetic covariance [8/15] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+1114468 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Z*Z: -0.0126
+Cross trait Intercept: -4e-04 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): -5e-04 (3e-04)
+g_cov Z: -1.8
+g_cov P-value: 0.072047
+Calculating genetic covariance [9/15] for traits: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1101219 SNPs remain after merging ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/migraine_without_aura.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: -0.021
+Cross trait Intercept: -0.0068 (0.0048)
+Total Observed Scale Genetic Covariance (g_cov): -5e-04 (3e-04)
+g_cov Z: -1.83
+g_cov P-value: 0.066998
+Estimating heritability [10/15] for: ./data/munging/cardioembolic_stroke.sumstats.gz
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/cardioembolic_stroke.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+Heritability Results for trait: ./data/munging/cardioembolic_stroke.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1367
+Lambda GC: 1.1143
+Intercept: 1.0589 (0.0068)
+Ratio: 0.4308 (0.0501)
+Total Observed Scale h2: 0.0031 (5e-04)
+h2 Z: 6.33
+Calculating genetic covariance [11/15] for traits: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+1118907 SNPs remain after merging ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Z*Z: 0.1411
+Cross trait Intercept: 0.1212 (0.0052)
+Total Observed Scale Genetic Covariance (g_cov): 8e-04 (3e-04)
+g_cov Z: 3.09
+g_cov P-value: 0.0020337
+Calculating genetic covariance [12/15] for traits: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1105621 SNPs remain after merging ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/cardioembolic_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: 0.1734
+Cross trait Intercept: 0.1533 (0.0056)
+Total Observed Scale Genetic Covariance (g_cov): 9e-04 (3e-04)
+g_cov Z: 2.81
+g_cov P-value: 0.0049498
+Estimating heritability [13/15] for: ./data/munging/small_vessel_stroke.sumstats.gz
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/small_vessel_stroke.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+Heritability Results for trait: ./data/munging/small_vessel_stroke.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1096
+Lambda GC: 1.0987
+Intercept: 1.0765 (0.007)
+Ratio: 0.6973 (0.0634)
+Total Observed Scale h2: 0.0013 (4e-04)
+h2 Z: 3.2
+Calculating genetic covariance [14/15] for traits: ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+1100272 SNPs remain after merging ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz summary statistics
+Results for genetic covariance between: ./data/munging/small_vessel_stroke.sumstats.gz and ./data/munging/large_artery_stroke.sumstats.gz
+Mean Z*Z: 0.161
+Cross trait Intercept: 0.1422 (0.0053)
+Total Observed Scale Genetic Covariance (g_cov): 7e-04 (3e-04)
+g_cov Z: 2.7
+g_cov P-value: 0.0070367
+Estimating heritability [15/15] for: ./data/munging/large_artery_stroke.sumstats.gz
+Please note that the results initially printed to the screen and log file reflect the NON-liability h2 and cov_g. However, a liability conversion is being used for trait ./data/munging/large_artery_stroke.sumstats.gz when creating the genetic covariance matrix used as input for Genomic SEM and liability scale results are printed at the end of the log file.
+Heritability Results for trait: ./data/munging/large_artery_stroke.sumstats.gz
+Mean Chi^2 across remaining SNPs: 1.1118
+Lambda GC: 1.1112
+Intercept: 1.0836 (0.0073)
+Ratio: 0.7477 (0.0652)
+Total Observed Scale h2: 0.0012 (4e-04)
+h2 Z: 2.8
+Liability Scale Results
+Liability scale results for: ma
+Total Liability Scale h2: 0.0733 (0.0081)
+Total Liability Scale Genetic Covariance between ma and mo: 0.0469 (0.0063)
+Total Liability Scale Genetic Covariance between ma and ces: -0.0014 (0.0047)
+Total Liability Scale Genetic Covariance between ma and svs: -3e-04 (0.0055)
+Total Liability Scale Genetic Covariance between ma and las: -0.0012 (0.0057)
+Liability scale results for: mo
+Total Liability Scale h2: 0.0856 (0.0116)
+Total Liability Scale Genetic Covariance between mo and ces: -0.0069 (0.0055)
+Total Liability Scale Genetic Covariance between mo and svs: -0.0118 (0.0066)
+Total Liability Scale Genetic Covariance between mo and las: -0.0131 (0.0071)
+Liability scale results for: ces
+Total Liability Scale h2: 0.0414 (0.0065)
+Total Liability Scale Genetic Covariance between ces and svs: 0.0135 (0.0044)
+Total Liability Scale Genetic Covariance between ces and las: 0.0149 (0.0053)
+Liability scale results for: svs
+Total Liability Scale h2: 0.0264 (0.0082)
+Total Liability Scale Genetic Covariance between svs and las: 0.0159 (0.0059)
+Liability scale results for: las
+Total Liability Scale h2: 0.0254 (0.0091)
+Genetic Correlation Results
+Genetic Correlation between ma and mo: 0.5926 (0.0798)
+Genetic Correlation between ma and ces: -0.0259 (0.0862)
+Genetic Correlation between ma and svs: -0.0062 (0.1257)
+Genetic Correlation between ma and las: -0.0277 (0.1316)
+Genetic Correlation between mo and ces: -0.1153 (0.0926)
+Genetic Correlation between mo and svs: -0.248 (0.1379)
+Genetic Correlation between mo and las: -0.2805 (0.1532)
+Genetic Correlation between ces and svs: 0.4093 (0.1327)
+Genetic Correlation between ces and las: 0.4596 (0.1635)
+Genetic Correlation between svs and las: 0.6134 (0.2276)
+LDSC finished running at 2026-11-06 11:23:07.523001
+Running LDSC for all files took 0 minutes and 18 seconds
+$V
+               [,1]          [,2]          [,3]          [,4]          [,5]
+ [1,]  6.520949e-05  1.134308e-05 -4.495439e-06 -1.951646e-06 -6.832244e-06
+ [2,]  1.134308e-05  3.991636e-05 -2.534801e-06 -5.298301e-06 -7.295096e-06
+ [3,] -4.495439e-06 -2.534801e-06  2.254882e-05  6.481308e-06  6.800090e-06
+ [4,] -1.951646e-06 -5.298301e-06  6.481308e-06  3.056380e-05  8.760651e-06
+ [5,] -6.832244e-06 -7.295096e-06  6.800090e-06  8.760651e-06  3.226128e-05
+ [6,]  2.277190e-05  1.880060e-05 -3.862481e-06 -5.882362e-06 -6.731583e-07
+ [7,] -4.764047e-07 -2.119297e-06  6.827398e-06  3.726218e-06  4.485270e-06
+ [8,]  2.503793e-06  1.498385e-06  4.431912e-08  6.666958e-06  3.647900e-06
+ [9,] -1.029690e-06  3.870676e-06  1.501442e-06  4.196567e-06  8.367295e-06
+[10,]  4.302708e-06 -1.244035e-06 -1.981370e-06 -2.360677e-06 -6.193663e-06
+[11,] -2.053173e-06 -9.223654e-07  6.159475e-07 -6.015108e-07 -2.195421e-06
+[12,]  7.888577e-06 -1.227778e-06 -1.679030e-06  4.988214e-07  7.548068e-08
+[13,]  1.530377e-06 -3.451570e-06 -5.407303e-07  7.352715e-07  1.386904e-06
+[14,] -1.719802e-06 -6.335843e-08 -1.264669e-06  3.053241e-06 -5.592981e-07
+[15,] -1.963231e-06 -5.779725e-06 -3.943108e-06  7.938772e-06 -5.508815e-07
+               [,6]          [,7]          [,8]          [,9]         [,10]
+ [1,]  2.277190e-05 -4.764047e-07  2.503793e-06 -1.029690e-06  4.302708e-06
+ [2,]  1.880060e-05 -2.119297e-06  1.498385e-06  3.870676e-06 -1.244035e-06
+ [3,] -3.862481e-06  6.827398e-06  4.431912e-08  1.501442e-06 -1.981370e-06
+ [4,] -5.882362e-06  3.726218e-06  6.666958e-06  4.196567e-06 -2.360677e-06
+ [5,] -6.731583e-07  4.485270e-06  3.647900e-06  8.367295e-06 -6.193663e-06
+ [6,]  1.343773e-04  7.193252e-06 -1.034127e-06 -1.370450e-05 -1.161437e-05
+ [7,]  7.193252e-06  3.037675e-05  4.788347e-06  3.742713e-06 -4.610606e-06
+ [8,] -1.034127e-06  4.788347e-06  4.297347e-05  8.267071e-06  4.624772e-07
+ [9,] -1.370450e-05  3.742713e-06  8.267071e-06  5.101921e-05 -5.784998e-07
+[10,] -1.161437e-05 -4.610606e-06  4.624772e-07 -5.784998e-07  4.278728e-05
+[11,] -7.445555e-06 -1.270799e-06  1.297902e-06 -7.939789e-07  2.484534e-06
+[12,] -1.032821e-07 -5.282822e-07  2.583160e-06  5.234566e-06  9.191748e-06
+[13,] -3.121564e-06  2.683766e-06 -3.176710e-06 -2.509503e-06  9.357819e-07
+[14,]  6.578384e-06  4.970847e-07  5.270025e-06  2.844978e-07 -4.387242e-07
+[15,] -7.734407e-06 -7.932215e-07  4.052122e-06 -1.723842e-06  9.027588e-06
+              [,11]         [,12]         [,13]         [,14]         [,15]
+ [1,] -2.053173e-06  7.888577e-06  1.530377e-06 -1.719802e-06 -1.963231e-06
+ [2,] -9.223654e-07 -1.227778e-06 -3.451570e-06 -6.335843e-08 -5.779725e-06
+ [3,]  6.159475e-07 -1.679030e-06 -5.407303e-07 -1.264669e-06 -3.943108e-06
+ [4,] -6.015108e-07  4.988214e-07  7.352715e-07  3.053241e-06  7.938772e-06
+ [5,] -2.195421e-06  7.548068e-08  1.386904e-06 -5.592981e-07 -5.508815e-07
+ [6,] -7.445555e-06 -1.032821e-07 -3.121564e-06  6.578384e-06 -7.734407e-06
+ [7,] -1.270799e-06 -5.282822e-07  2.683766e-06  4.970847e-07 -7.932215e-07
+ [8,]  1.297902e-06  2.583160e-06 -3.176710e-06  5.270025e-06  4.052122e-06
+ [9,] -7.939789e-07  5.234566e-06 -2.509503e-06  2.844978e-07 -1.723842e-06
+[10,]  2.484534e-06  9.191748e-06  9.357819e-07 -4.387242e-07  9.027588e-06
+[11,]  1.922989e-05  2.494896e-06  6.947516e-06  4.108231e-06  1.995395e-06
+[12,]  2.494896e-06  2.812543e-05  1.075094e-06  2.795600e-06  1.249695e-05
+[13,]  6.947516e-06  1.075094e-06  6.787211e-05  1.349744e-05  8.312550e-06
+[14,]  4.108231e-06  2.795600e-06  1.349744e-05  3.474613e-05  1.252064e-05
+[15,]  1.995395e-06  1.249695e-05  8.312550e-06  1.252064e-05  8.211648e-05
+
+$S
+                ma           mo          ces           svs         las
+[1,]  0.0732977586  0.046941780 -0.001424158 -0.0002746224 -0.00119703
+[2,]  0.0469417805  0.085600209 -0.006865653 -0.0117920226 -0.01308335
+[3,] -0.0014241575 -0.006865653  0.041386655  0.0135294764  0.01490388
+[4,] -0.0002746224 -0.011792023  0.013529476  0.0264034107  0.01588650
+[5,] -0.0011970300 -0.013083347  0.014903876  0.0158864989  0.02540706
+
+$I
+             [,1]          [,2]          [,3]          [,4]         [,5]
+[1,]  1.012270627  0.1056540200  0.0093248551  0.0042658946 -0.001215858
+[2,]  0.105654020  1.0105798300 -0.0009171655 -0.0004438089 -0.006831473
+[3,]  0.009324855 -0.0009171655  1.0588996844  0.1211955839  0.153276072
+[4,]  0.004265895 -0.0004438089  0.1211955839  1.0764541288  0.142243051
+[5,] -0.001215858 -0.0068314732  0.1532760725  0.1422430510  1.083625900
+
+$N
+        [,1]    [,2]    [,3]    [,4]    [,5]    [,6]    [,7]    [,8]    [,9]
+[1,] 1353120 1347782 1298252 1296171 1295956 1342465 1293130 1291058 1290844
+       [,10]   [,11]   [,12]   [,13]   [,14]   [,15]
+[1,] 1245608 1243612 1243406 1241619 1241413 1241207
+
+$m
+[1] 1173569
+
+$V_Stand
+               [,1]          [,2]          [,3]          [,4]          [,5]
+ [1,]  0.0121375051  1.953698e-03 -1.113540e-03 -0.0006052504 -2.159982e-03
+ [2,]  0.0019536978  6.361878e-03 -5.810126e-04 -0.0015204724 -2.134154e-03
+ [3,] -0.0011135401 -5.810126e-04  7.433148e-03  0.0026749263  2.860992e-03
+ [4,] -0.0006052504 -1.520472e-03  2.674926e-03  0.0157927096  4.614647e-03
+ [5,] -0.0021599820 -2.134154e-03  2.860992e-03  0.0046146471  1.732354e-02
+ [6,]  0.0036293913  2.772772e-03 -8.192492e-04 -0.0015620739 -1.822300e-04
+ [7,] -0.0001091988 -4.495122e-04  2.082630e-03  0.0014230670  1.746218e-03
+ [8,]  0.0007185224  3.978995e-04  1.692576e-05  0.0031877547  1.778087e-03
+ [9,] -0.0003012320  1.047827e-03  5.845457e-04  0.0020455221  4.157650e-03
+[10,]  0.0014183742 -3.794805e-04 -8.692203e-04 -0.0012965845 -3.467885e-03
+[11,] -0.0008473731 -3.522573e-04  3.383047e-04 -0.0004136260 -1.538987e-03
+[12,]  0.0033189496 -4.780019e-04 -9.401032e-04  0.0003496732  5.393938e-05
+[13,]  0.0007907656 -1.650342e-03 -3.718306e-04  0.0006330126  1.217205e-03
+[14,] -0.0009059005 -3.088264e-05 -8.865318e-04  0.0026796529 -5.003958e-04
+[15,] -0.0010542083 -2.871905e-03 -2.817791e-03  0.0071027024 -5.024366e-04
+               [,6]          [,7]          [,8]          [,9]         [,10]
+ [1,]  3.629391e-03 -0.0001091988  7.185224e-04 -0.0003012320  0.0014183742
+ [2,]  2.772772e-03 -0.0004495122  3.978995e-04  0.0010478267 -0.0003794805
+ [3,] -8.192492e-04  0.0020826301  1.692576e-05  0.0005845457 -0.0008692203
+ [4,] -1.562074e-03  0.0014230670  3.187755e-03  0.0020455221 -0.0012965845
+ [5,] -1.822300e-04  0.0017462180  1.778087e-03  0.0041576500 -0.0034678852
+ [6,]  1.833903e-02  0.0014118315 -2.541158e-04 -0.0034329990 -0.0032783888
+ [7,]  1.411831e-03  0.0085744487  1.692196e-03  0.0013483555 -0.0018716736
+ [8,] -2.541158e-04  0.0016921957  1.901365e-02  0.0037288049  0.0002350513
+ [9,] -3.432999e-03  0.0013483555  3.728805e-03  0.0234587329 -0.0002997287
+[10,] -3.278389e-03 -0.0018716736  2.350513e-04 -0.0002997287  0.0249800917
+[11,] -2.631250e-03 -0.0006458759  8.258750e-04 -0.0005150320  0.0018160361
+[12,] -3.720857e-05 -0.0002737102  1.675624e-03  0.0034614557  0.0068490513
+[13,] -1.381139e-03  0.0017077212 -2.530755e-03 -0.0020380414  0.0008563559
+[14,]  2.967134e-03  0.0003224450  4.279944e-03  0.0002355359 -0.0004092833
+[15,] -3.556295e-03 -0.0005245327  3.354754e-03 -0.0014548846  0.0085853305
+              [,11]         [,12]         [,13]         [,14]         [,15]
+ [1,] -0.0008473731  3.318950e-03  0.0007907656 -9.059005e-04 -0.0010542083
+ [2,] -0.0003522573 -4.780019e-04 -0.0016503417 -3.088264e-05 -0.0028719046
+ [3,]  0.0003383047 -9.401032e-04 -0.0003718306 -8.865318e-04 -0.0028177909
+ [4,] -0.0004136260  3.496732e-04  0.0006330126  2.679653e-03  0.0071027024
+ [5,] -0.0015389874  5.393938e-05  0.0012172054 -5.003958e-04 -0.0005024366
+ [6,] -0.0026312496 -3.720857e-05 -0.0013811391  2.967134e-03 -0.0035562953
+ [7,] -0.0006458759 -2.737102e-04  0.0017077212  3.224450e-04 -0.0005245327
+ [8,]  0.0008258750  1.675624e-03 -0.0025307548  4.279944e-03  0.0033547544
+ [9,] -0.0005150320  3.461456e-03 -0.0020380414  2.355359e-04 -0.0014548846
+[10,]  0.0018160361  6.849051e-03  0.0008563559 -4.092833e-04  0.0085853305
+[11,]  0.0175977224  2.327475e-03  0.0079599323  4.798300e-03  0.0023758246
+[12,]  0.0023274747  2.674758e-02  0.0012556807  3.328591e-03  0.0151684854
+[13,]  0.0079599323  1.255681e-03  0.0973579186  1.973713e-02  0.0123913860
+[14,]  0.0047983004  3.328591e-03  0.0197371309  5.179550e-02  0.0190267710
+[15,]  0.0023758246  1.516849e-02  0.0123913860  1.902677e-02  0.1272100953
+
+$S_Stand
+               ma         mo         ces          svs         las
+[1,]  1.000000000  0.5926207 -0.02585726 -0.006242529 -0.02773847
+[2,]  0.592620673  1.0000000 -0.11534912 -0.248039515 -0.28054612
+[3,] -0.025857261 -0.1153491  1.00000000  0.409280273  0.45961256
+[4,] -0.006242529 -0.2480395  0.40928027  1.000000000  0.61336784
+[5,] -0.027738470 -0.2805461  0.45961256  0.613367836  1.00000000
+
+                ma           mo          ces           svs         las
+[1,]  0.0732977586  0.046941780 -0.001424158 -0.0002746224 -0.00119703
+[2,]  0.0469417805  0.085600209 -0.006865653 -0.0117920226 -0.01308335
+[3,] -0.0014241575 -0.006865653  0.041386655  0.0135294764  0.01490388
+[4,] -0.0002746224 -0.011792023  0.013529476  0.0264034107  0.01588650
+[5,] -0.0011970300 -0.013083347  0.014903876  0.0158864989  0.02540706
+Saved LDSC output to ./data/gsem/subtypes_noTIA
+
+==== Fitting model1 ====
+F =~ ma + mo + ces + svs + las
+ 
+[1] "Running primary model"
+[1] "Calculating Standardized Results"
+[1] "Calculating SRMR"
+elapsed 
+  0.128 
+     chisq df      p_chisq     AIC       CFI      SRMR
+df 21.8973  5 0.0005476647 41.8973 0.8318956 0.2079503
+   lhs op rhs Unstand_Est          Unstand_SE STD_Genotype    STD_Genotype_SE
+4    F =~  ma  0.13167208   0.051670552648093    0.4863472  0.190852767133573
+5    F =~  mo  0.34285334   0.123697219458459    1.1718529  0.422792752145766
+2    F =~ ces -0.02855429  0.0183722894920311   -0.1403586 0.0903093559365116
+6    F =~ svs -0.03975660  0.0205659300211359   -0.2446688  0.126566472815432
+3    F =~ las -0.04325100  0.0228852157506156   -0.2713423  0.143574731596688
+9   ma ~~  ma  0.05596022  0.0144682147590221    0.7634664  0.197389173430153
+10  mo ~~  mo -0.03194817  0.0856411402351136   -0.3732393   1.00049440743474
+1  ces ~~ ces  0.04057131 0.00641582759928625    0.9802993  0.155021652388975
+11 svs ~~ svs  0.02482282 0.00822909425823157    0.9401370  0.311667862196829
+8  las ~~ las  0.02353637 0.00909312951056092    0.9263732  0.357897783586407
+7    F ~~   F  1.00000000                        1.0000000                   
+      STD_All      p_value
+4   0.4863472 1.082492e-02
+5   1.1718530 5.576197e-03
+2  -0.1403586 1.201358e-01
+6  -0.2446688 5.322029e-02
+3  -0.2713423 5.876997e-02
+9   0.7634664 1.098200e-04
+10 -0.3732393 7.091135e-01
+1   0.9802995 2.554914e-10
+11  0.9401372 2.557359e-03
+8   0.9263734 9.643161e-03
+7   1.0000000           NA
+
+==== Fitting model2 ====
+Migraine =~ a*ma + a*mo
+Vascular =~ ces + svs + las
+Migraine ~~ Vascular
+ 
+[1] "Running primary model"
+[1] "Calculating Standardized Results"
+[1] "Calculating SRMR"
+elapsed 
+  0.105 
+[1] "Please note that when equality constraints are used in the current version of Genomic SEM that the standardized output will also impose the same constraint."
+      chisq df   p_chisq      AIC CFI       SRMR
+df 4.486787  5 0.4816532 24.48679   1 0.07023945
+        lhs op      rhs  Unstand_Est          Unstand_SE STD_Genotype
+4  Migraine =~       ma  0.216660527    0.11061912666583    0.7698186
+5  Migraine =~       mo  0.216660527   0.105159737190222    0.7698186
+10 Vascular =~      ces  0.109888309  0.0298868925657427    0.5385877
+12 Vascular =~      svs  0.121397582  0.0328610049070498    0.7482813
+11 Vascular =~      las  0.134404775  0.0356105118816624    0.8444077
+7  Migraine ~~ Vascular -0.182453686   0.122141811681423   -0.1900720
+3        ma ~~       ma  0.026355978  0.0474087910119088    0.4073792
+8        mo ~~       mo  0.038658424  0.0470118402243389    0.4073794
+1       ces ~~      ces  0.029311213 0.00817081674775776    0.7099233
+9       svs ~~      svs  0.011666026 0.00978949604470172    0.4400752
+2       las ~~      las  0.007342439  0.0110444303143911    0.2869752
+6  Migraine ~~ Migraine  1.000000000                        1.0000000
+13 Vascular ~~ Vascular  1.000000000                        1.0000000
+     STD_Genotype_SE    STD_All      p_value
+4  0.377291742381015  0.7698186 0.0501576311
+5  0.357257752680114  0.7698186 0.0393699426
+10 0.146216614681073  0.5385877 0.0002361724
+12 0.201270968529988  0.7482813 0.0002205152
+11 0.222811892629128  0.8444079 0.0001604572
+7  0.122011922704219 -0.1900720 0.1352316521
+3  0.574308552629855  0.4073793 0.5782585885
+8  0.566603474346405  0.4073794 0.4108990654
+1   0.19652465777709  0.7099233 0.0003341133
+9  0.370014341793635  0.4400752 0.2333835833
+2  0.434296923677553  0.2869753 0.5061725543
+6                     1.0000000           NA
+13                    1.0000000           NA
+
+==== Fitting model3 ====
+Migraine =~ a*ma + a*mo
+Vascular =~ ces + svs + las + ma
+Migraine ~~ Vascular
+ 
+[1] "Running primary model"
+[1] "Calculating Standardized Results"
+[1] "Calculating SRMR"
+elapsed 
+  0.095 
+[1] "Please note that when equality constraints are used in the current version of Genomic SEM that the standardized output will also impose the same constraint."
+       chisq df   p_chisq     AIC CFI       SRMR
+df 0.4411011  4 0.9789756 22.4411   1 0.01949447
+        lhs op      rhs  Unstand_Est          Unstand_SE STD_Genotype
+4  Migraine =~       ma  0.231332291                 NaN    0.8177732
+5  Migraine =~       mo  0.231332291                 NaN    0.8177732
+10 Vascular =~      ces  0.104847202  0.0279521490956866    0.5153790
+13 Vascular =~      svs  0.124524448  0.0310856391628436    0.7663456
+11 Vascular =~      las  0.137179663  0.0346295777515133    0.8606222
+12 Vascular =~       ma  0.077109854  0.0675666952871023    0.2613140
+7  Migraine ~~ Vascular -0.368474500   0.401668731575951   -0.3562652
+3        ma ~~       ma  0.026982896  0.0520535734253284    0.4152266
+8        mo ~~       mo  0.032085580  0.0192700164074349    0.3312470
+1       ces ~~      ces  0.030393719 0.00762536463398812    0.7343845
+9       svs ~~      svs  0.010897071 0.00957611053455113    0.4127145
+2       las ~~      las  0.006588797  0.0110292837884318    0.2593295
+6  Migraine ~~ Migraine  1.000000000                        1.0000000
+14 Vascular ~~ Vascular  1.000000000                        1.0000000
+      STD_Genotype_SE    STD_All      p_value
+4  0.0600101575886313  0.8177732           NA
+5   0.140901365082573  0.8177732           NA
+10  0.137345211687254  0.5153790 1.761636e-04
+13  0.191420884131202  0.7663456 6.179451e-05
+11  0.217272272481316  0.8606222 7.452913e-05
+12 0.0691195582270484  0.2613140 2.537698e-01
+7   0.110514579137087 -0.3562652 3.589545e-01
+3   0.170356232756618  0.4152266 6.042017e-01
+8   0.221564568555247  0.3312470 9.590238e-02
+1   0.184246946683481  0.7343845 6.723308e-05
+9   0.362684618466729  0.4127145 2.551442e-01
+2   0.434103135108961  0.2593295 5.502462e-01
+6                      1.0000000           NA
+14                     1.0000000           NA
+
+==== Fitting model4 ====
+Migraine =~ a*ma + a*mo
+Vascular =~ ces + svs + las + ma
+Migraine ~~ 0*Vascular
+ 
+[1] "Running primary model"
+[1] "Calculating Standardized Results"
+[1] "Calculating SRMR"
+elapsed 
+  0.092 
+[1] "Please note that when equality constraints are used in the current version of Genomic SEM that the standardized output will also impose the same constraint."
+      chisq df   p_chisq      AIC       CFI      SRMR
+df 7.444774  5 0.1896068 27.44477 0.9756779 0.1012887
+        lhs op      rhs  Unstand_Est          Unstand_SE STD_Genotype
+4  Migraine =~       ma  0.216660503  0.0274436115718686   0.76981846
+5  Migraine =~       mo  0.216660503  0.0163468487386523   0.76981846
+10 Vascular =~      ces  0.112966828  0.0323696622508553   0.55528964
+13 Vascular =~      svs  0.119723870  0.0357377097994215   0.73680303
+11 Vascular =~      las  0.132322584  0.0378268663097661   0.83015199
+12 Vascular =~       ma -0.008316311  0.0309960959061969  -0.03071737
+3        ma ~~       ma  0.026286845 0.00586552004409959   0.40643596
+8        mo ~~       mo  0.038658427 0.00840700872972373   0.40737955
+1       ces ~~      ces  0.028625186 0.00869183451374604   0.69165340
+9       svs ~~      svs  0.012069608  0.0102086441968019   0.45711986
+2       las ~~      las  0.007897807  0.0114193599299363   0.31084783
+7  Migraine ~~ Vascular  0.000000000                       0.00000000
+6  Migraine ~~ Migraine  1.000000000                       1.00000000
+14 Vascular ~~ Vascular  1.000000000                       1.00000000
+      STD_Genotype_SE     STD_All      p_value
+4                 NaN  0.76981847 2.908935e-15
+5  0.0721318890817013  0.76981845 4.280010e-40
+10  0.159112521616114  0.55528964 4.832044e-04
+13  0.219935959571977  0.73680356 8.079081e-04
+11  0.237315766211687  0.83015193 4.685657e-04
+12  0.114342641533195 -0.03071737 7.884670e-01
+3   0.120181777221164  0.40643597 7.408960e-06
+8   0.152512318393917  0.40737955 4.258360e-06
+1   0.210014642786166  0.69165341 9.900387e-04
+9   0.386641660428522  0.45712051 2.370895e-01
+2   0.449457054303673  0.31084778 4.891788e-01
+7                      0.00000000           NA
+6                      1.00000000           NA
+14                     1.00000000           NA
+Warning messages:
+1: In GenomicSEM::usermodel(covstruc = LDSCoutput, estimation = "DWLS",  :
+  The unstandardized model produced the following warning: lavaan->lav_object_post_check():  
+   some estimated ov variances are negative
+2: In GenomicSEM::usermodel(covstruc = LDSCoutput, estimation = "DWLS",  :
+  The standardized model produced the following warning: lavaan->lav_object_post_check():  
+   some estimated ov variances are negative
+3: In sqrt(diag(Ohtt)) : NaNs produced
+4: In sqrt(diag(Ohtt_stand)) : NaNs produced
+
+==== Model comparison ====
+   model      chisq df      p_chisq      AIC       CFI       SRMR
+1 model1 21.8973016  5 0.0005476647 41.89730 0.8318956 0.20795031
+2 model2  4.4867873  5 0.4816531906 24.48679 1.0000000 0.07023945
+3 model3  0.4411011  4 0.9789756367 22.44110 1.0000000 0.01949447
+4 model4  7.4447736  5 0.1896068441 27.44477 0.9756779 0.10128871
+Saved model results to ./outputs/gsem_models_subtypes_noTIA

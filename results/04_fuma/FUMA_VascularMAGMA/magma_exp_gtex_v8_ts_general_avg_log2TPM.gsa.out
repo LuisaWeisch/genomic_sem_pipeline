@@ -1,0 +1,36 @@
+# MEAN_SAMPLE_SIZE = 6267
+# TOTAL_GENES = 16219
+# TEST_DIRECTION = one-sided, positive (set), one-sided, positive (covar)
+# CONDITIONED_INTERNAL = gene size, gene density, inverse mac, log(gene size), log(gene density), log(inverse mac)
+# CONDITIONED_HIDDEN = Average (covar)
+VARIABLE             TYPE  NGENES         BETA     BETA_STD           SE            P
+Adipose_Tissue      COVAR   16219    0.0016327    0.0031732     0.015092      0.45693
+Adrenal_Gland       COVAR   16219    0.0067957     0.012991     0.011569      0.27847
+Bladder             COVAR   16219    -0.009965    -0.019196     0.017911      0.71101
+Blood               COVAR   16219   -0.0083483    -0.014882    0.0069778      0.88422
+Blood_Vessel        COVAR   16219     0.010726     0.021578      0.01322      0.20859
+Brain               COVAR   16219    0.0037293     0.006401    0.0076995      0.31407
+Breast              COVAR   16219    0.0054402      0.01034     0.017772      0.37976
+Cervix_Uteri        COVAR   16219    0.0065663     0.012742     0.015978      0.34056
+Colon               COVAR   16219    -0.021516    -0.039799     0.017822      0.88633
+Esophagus           COVAR   16219    -0.043787    -0.081564      0.01926       0.9885
+Fallopian_Tube      COVAR   16219   -0.0034881   -0.0066807     0.015539       0.5888
+Heart               COVAR   16219   0.00013395   0.00022832     0.010717      0.49501
+Kidney              COVAR   16219  -0.00058734   -0.0010204     0.010597       0.5221
+Liver               COVAR   16219    0.0029124    0.0052042    0.0073027      0.34502
+Lung                COVAR   16219   -0.0016185     -0.00309     0.011921        0.554
+Muscle              COVAR   16219    0.0078725     0.014821    0.0076965      0.15319
+Nerve               COVAR   16219     0.010966     0.021813      0.01169      0.17412
+Ovary               COVAR   16219     0.015886     0.031898     0.011465      0.08295
+Pancreas            COVAR   16219     -0.02054     -0.03401    0.0097636      0.98229
+Pituitary           COVAR   16219     0.017739     0.032585    0.0093663      0.02913
+Prostate            COVAR   16219   -0.0096268    -0.018019     0.015613      0.73124
+Salivary_Gland      COVAR   16219    -0.024366    -0.044818     0.012192      0.97716
+Skin                COVAR   16219     0.007621     0.014399     0.011441      0.25267
+Small_Intestine     COVAR   16219    -0.016476    -0.029891     0.012155      0.91236
+Spleen              COVAR   16219   -0.0044181   -0.0086672    0.0088822      0.69055
+Stomach             COVAR   16219    -0.020507     -0.03683       0.0154       0.9085
+Testis              COVAR   16219    0.0027993      0.00477    0.0062639      0.32748
+Thyroid             COVAR   16219    0.0096421     0.018874     0.012199      0.21465
+Uterus              COVAR   16219     0.018131     0.036559     0.013475     0.089239
+Vagina              COVAR   16219   -0.0040138   -0.0075796     0.014455      0.60937

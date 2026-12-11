@@ -1,0 +1,93 @@
+# Genomic SEM: ALTERNATIVE ARCHITECTURES for the stroke-subtype + TIA set
+#
+# Same traits as config/gsem_subtypes.yaml. Question: is the MA link to the
+# vascular side a link to stroke liability in general (MA cross-loads on the
+# Vascular factor) or a link specific to TIA (MA and TIA share a residual)?
+# Observed rg: MA-TIA 0.38, but MA-CES/SVS/LAS all ~0 (-0.03, -0.01, -0.03).
+#
+#   Rscript scripts/genomicSEM.R config/gsem_subtypes_altmodels.yaml
+#
+# ---- earlier header ----
+#
+# Same set-up as config/gsem.yaml, but IS is replaced by its three TOAST
+# subtypes. IS itself is left out on purpose: IS cases include the subtype
+# cases, so IS and its subtypes are not independent traits.
+#
+# Run from the project root:
+#   Rscript scripts/genomicSEM.R config/gsem_subtypes.yaml
+#
+# Outputs go to their own folders, so the core (IS) results in data/gsem/ and
+# outputs/gsem_models/ (used by the mvGWAS scripts) are not overwritten.
+
+genomic_sem:
+  traits:
+    - migraine_aura
+    - migraine_without_aura
+    - cardioembolic_stroke
+    - small_vessel_stroke
+    - large_artery_stroke
+    - transient_ischemic_attack
+
+  stand: true
+
+  analysis:
+    type: genetic_correlations
+    output_prefix: subtypes_alt_migraine_rg
+    output_dir: data/gsem/subtypes_alt
+    model_dir: outputs/gsem_models_subtypes_alt
+    log_file: data/gsem/subtypes_alt/subtypes_alt_migraine_models.log
+
+  trait_labels:
+    migraine_aura: MA
+    migraine_without_aura: MO
+    cardioembolic_stroke: CES
+    small_vessel_stroke: SVS
+    large_artery_stroke: LAS
+    transient_ischemic_attack: TIA
+
+  # ---------------------------------------------------------------------------
+  # Models, fitted with std.lv = TRUE. S has 21 unique values.
+  # "ma ~~ tia" = residual genetic covariance: genetic sharing between MA and
+  # TIA that is NOT explained by the Migraine or Vascular factor.
+  # ---------------------------------------------------------------------------
+
+  # Model 1 (reference = model 5 of gsem_subtypes.yaml): MA cross-loads on
+  # Vascular, factors uncorrelated, TIA residual bounded.  df = 9
+  model1: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ ces + svs + las + tia + ma
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  # Model 2: MA-TIA residual covariance INSTEAD of the cross-loading.
+  # No bound on TIA: check whether its residual variance stays positive.  df = 9
+  model2: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ ces + svs + las + tia
+    ma ~~ tia
+    Migraine ~~ 0*Vascular
+
+  # Model 3: both the cross-loading and the residual covariance. Head-to-head
+  # test: which of the two does the data keep?  df = 8
+  model3: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ ces + svs + las + tia + ma
+    ma ~~ tia
+    Migraine ~~ 0*Vascular
+
+  # Model 4: model 2 + MO cross-loads on Vascular (MO-SVS -0.25, MO-LAS -0.28).  df = 8
+  model4: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ ces + svs + las + tia + mo
+    ma ~~ tia
+    Migraine ~~ 0*Vascular
+
+  # Model 5: TIA IS the vascular factor (residual fixed to 0); the subtypes and
+  # MA load on it. Nested in model 1 (TIA residual 0 instead of bounded).
+  # Tests whether rg(MA, subtype) = rg(MA, TIA) * rg(TIA, subtype).  df = 10
+  model5: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ tia + ces + svs + las + ma
+    tia ~~ 0*tia
+    Migraine ~~ 0*Vascular

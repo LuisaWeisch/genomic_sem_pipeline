@@ -1,0 +1,55 @@
+*********************************************************************
+* LD Score Regression (LDSC)
+* Version 1.0.1
+* (C) 2014-2019 Brendan Bulik-Sullivan and Hilary Finucane
+* Broad Institute of MIT and Harvard / MIT Department of Mathematics
+* GNU General Public License v3
+*********************************************************************
+Call: 
+./munge_sumstats.py \
+--out data/munging/ischemic_stroke \
+--merge-alleles data/reference/eur_w_ld_chr/w_hm3.snplist \
+--N-con 1234808.0 \
+--chunksize 50000 \
+--N-cas 62100.0 \
+--sumstats data/preprocessed/ischemic_stroke.tsv.gz 
+
+Interpreting column names as follows:
+N_CAS:	Number of cases
+BETA:	[linear/logistic] regression coefficient (0 --> no effect; above 0 --> A1 is trait/risk increasing)
+A1:	Allele 1, interpreted as ref allele for signed sumstat.
+P:	p-Value
+FRQ:	Allele frequency
+A2:	Allele 2, interpreted as non-ref allele for signed sumstat.
+SNP:	Variant ID (e.g., rs number)
+N_CON:	Number of controls
+
+Reading list of SNPs for allele merge from data/reference/eur_w_ld_chr/w_hm3.snplist
+Read 1217311 SNPs for allele merge.
+Reading sumstats from data/preprocessed/ischemic_stroke.tsv.gz into memory 50000 SNPs at a time.
+Read 7465328 SNPs from --sumstats file.
+Removed 6285928 SNPs not in --merge-alleles.
+Removed 0 SNPs with missing values.
+Removed 0 SNPs with INFO <= 0.9.
+Removed 0 SNPs with MAF <= 0.01.
+Removed 0 SNPs with out-of-bounds p-values.
+Removed 23 variants that were not SNPs or were strand-ambiguous.
+1179377 SNPs remain.
+Removed 0 SNPs with duplicated rs numbers (1179377 SNPs remain).
+Removed 0 SNPs with N < 864605.333333 (1179377 SNPs remain).
+Median value of BETA was -0.0001, which seems sensible.
+Removed 39 SNPs whose alleles did not match --merge-alleles (1179338 SNPs remain).
+Writing summary statistics for 1217311 SNPs (1179338 with nonmissing beta) to data/munging/ischemic_stroke.sumstats.gz.
+
+Metadata:
+Mean chi^2 = 1.229
+Lambda GC = 1.19
+Max chi^2 = 82.213
+179 Genome-wide significant SNPs (some may have been removed by filtering).
+
+Conversion finished at Fri Aug 28 21:18:58 2026
+Total time elapsed: 1.0m:24.28s
+79 Genome-wide significant SNPs (some may have been removed by filtering).
+
+Conversion finished at Fri Aug 28 21:18:58 2026
+Total time elapsed: 1.0m:24.28s

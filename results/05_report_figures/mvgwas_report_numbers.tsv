@@ -1,0 +1,22 @@
+quantity	value
+SNPs analysed (userGWAS)	1122975.0
+SNPs after study-MAF QC	1121707.0
+Migraine: lambda_GC	1.115
+Migraine: genome-wide significant SNPs	57.0
+Migraine: of these Q_SNP p < 5e-8	0.0
+Migraine: loci	5.0
+Migraine: heterogeneous loci	0.0
+Vascular: lambda_GC	1.258
+Vascular: genome-wide significant SNPs	323.0
+Vascular: of these Q_SNP p < 5e-8	6.0
+Vascular: loci	31.0
+Vascular: heterogeneous loci	1.0
+All SNPs with Q_SNP p < 5e-8	15.0
+Cortical loci where MA moves with the factor	20.0
+Cortical loci where MO moves with the factor	11.0
+Cortical loci: mean aligned Z, MA	0.76
+Cortical loci: mean aligned Z, MO	-0.34
+Cortical loci: sign test p, MA	0.14961278438568115
+Cortical loci: sign test p, MO	0.14961278438568115
+Cortical loci with opposite sign on Migraine factor	22.0
+Loci not genome-wide significant in any input GWAS	8.0

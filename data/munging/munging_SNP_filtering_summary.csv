@@ -1,0 +1,8 @@
+Trait,Input SNPs,Removed: Missing values,Remaining after: Missing values,Removed: Not in HapMap3,Remaining after: Not in HapMap3,Removed: INFO <= 0.9,Remaining after: INFO <= 0.9,Removed: MAF <= 0.01,Remaining after: MAF <= 0.01,Removed: Out-of-bounds P,Remaining after: Out-of-bounds P,Removed: Non-SNP / strand-ambiguous,Remaining after: Non-SNP / strand-ambiguous,Removed: Duplicated rsID,Remaining after: Duplicated rsID,Removed: Low N,Remaining after: Low N,Removed: Allele mismatch,Remaining after: Allele mismatch,Final SNPs
+cardioembolic_stroke,6646788,0,6646788,5487108,1159680,0,1159680,0,1159680,0,1159680,1,1159679,0,1159679,NA (constant N given),1159679,4,1159675,1159675
+ischemic_stroke,7465328,0,7465328,6285928,1179400,0,1179400,0,1179400,0,1179400,23,1179377,0,1179377,0,1179377,39,1179338,1179338
+large_artery_stroke,5774938,0,5774938,4666526,1108412,0,1108412,0,1108412,0,1108412,1,1108411,0,1108411,NA (constant N given),1108411,1,1108410,1108410
+migraine_aura,84917147,30026549,54890598,53666742,1223856,0,1223856,43911,1179945,0,1179945,318,1179627,387,1179240,0,1179240,212,1179028,1179028
+migraine_without_aura,85094425,30217439,54876986,53653131,1223855,0,1223855,43915,1179940,0,1179940,318,1179622,387,1179235,0,1179235,220,1179015,1179015
+small_vessel_stroke,5965733,0,5965733,4843998,1121735,0,1121735,0,1121735,0,1121735,0,1121735,0,1121735,NA (constant N given),1121735,0,1121735,1121735
+transient_ischemic_attack,1182130,0,1182130,0,1182130,0,1182130,6,1182124,0,1182124,0,1182124,459,1181665,NA (constant N given),1181665,0,1181665,1181665

@@ -1,0 +1,118 @@
+# Genomic SEM: TIA cross-loads on the MIGRAINE factor (core trait set)
+#
+# Same traits as config/gsem.yaml. Question: instead of MA cross-loading on the
+# Vascular factor (models 3-8 in gsem.yaml), does TIA share genetics with the
+# Migraine factor? Motivated by the 2-factor EFA of the rg matrix
+# (results/ldsc_all_traits/efa_loadings_2F.csv): TIA loads 0.30 on the
+# migraine factor, MA only 0.12 on the vascular factor, factor r = -0.03.
+#
+#   Rscript scripts/genomicSEM.R config/gsem_tia_crossload.yaml
+#
+# Own output folders, so data/gsem/ and outputs/gsem_models/ are not touched.
+# S and V are the same as in gsem.yaml (same traits), so chisq/AIC can be
+# compared with outputs/gsem_models/model_fit_comparison.csv.
+
+genomic_sem:
+  traits:
+    - migraine_aura
+    - migraine_without_aura
+    - ischemic_stroke
+    - transient_ischemic_attack
+
+  stand: true
+
+  analysis:
+    type: genetic_correlations
+    output_prefix: tia_crossload_rg
+    output_dir: data/gsem/tia_crossload
+    model_dir: outputs/gsem_models_tia_crossload
+    log_file: data/gsem/tia_crossload/tia_crossload_models.log
+
+  trait_labels:
+    migraine_aura: MA
+    migraine_without_aura: MO
+    ischemic_stroke: IS
+    transient_ischemic_attack: TIA
+
+  # ---------------------------------------------------------------------------
+  # S has 10 unique values. With TIA loading on both factors, Vascular has
+  # only IS and TIA, so their Vascular loadings are set equal (b*is + b*tia)
+  # to identify it (same assumption as model8 in gsem.yaml).
+  # TIA residual kept > 0, as in models 5-8 (TIA was a Heywood case before).
+  # ---------------------------------------------------------------------------
+
+  # Model 1: TIA cross-loads on Migraine, factors uncorrelated.
+  # The ONLY bridge between migraine and stroke genetics runs through TIA;
+  # MA/MO-IS rg are predicted to be 0.  df = 3
+  model1: |
+    Migraine =~ ma + mo + tia
+    Vascular =~ b*is + b*tia
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  # Model 2: as model 1, factors may correlate, Vascular loadings free.
+  # df = 0 (just-identified); failed with |r| > 1 / negative variances.
+  model2: |
+    Migraine =~ ma + mo + tia
+    Vascular =~ is + tia
+    Migraine ~~ Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  # Model 3: as model 1, factors may correlate.  df = 2
+  model3: |
+    Migraine =~ ma + mo + tia
+    Vascular =~ is + tia + ma
+    Migraine ~~ Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  # ---------------------------------------------------------------------------
+  # Constrained variants of models 1-3. Models 1-3 gave Heywood cases
+  # (MA residual -5.4 in model 1, IS residual < 0 in models 2-3, |r| > 1 in
+  # model 2). Here the MA and IS residuals are kept > 0, the Vascular
+  # loadings are set equal (b*is + b*tia) so models 5-6 are identified,
+  # and the factor correlation is kept inside (-1, 1).
+  # ---------------------------------------------------------------------------
+
+  # Model 4: model 1 with MA and IS residuals > 0.  df = 2
+  model4: |
+    Migraine =~ ma + mo + tia
+    Vascular =~ b*is + b*tia
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    ma ~~ a*ma
+    is ~~ s*is
+    r > 0.001
+    a > 0.001
+    s > 0.001
+
+  # Model 5: model 2 with equal Vascular loadings, residuals > 0 and the
+  # factor correlation bounded.  Nested in model 4 (frees c).  df = 1
+  model5: |
+    Migraine =~ ma + mo + tia
+    Vascular =~ b*is + b*tia
+    Migraine ~~ c*Vascular
+    tia ~~ r*tia
+    ma ~~ a*ma
+    is ~~ s*is
+    r > 0.001
+    a > 0.001
+    s > 0.001
+    c > -0.99
+    c < 0.99
+
+  # Model 6: model 3 (MA also cross-loads on Vascular) with equal IS/TIA
+  # Vascular loadings, residuals > 0, factors uncorrelated (EFA r = -0.03).
+  # Nested in model 4 (frees ma on Vascular).  df = 1
+  model6: |
+    Migraine =~ ma + mo + tia
+    Vascular =~ b*is + b*tia + ma
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    ma ~~ a*ma
+    is ~~ s*is
+    r > 0.001
+    a > 0.001
+    s > 0.001

@@ -1,0 +1,118 @@
+project:
+  name: Migraine vs Stroke
+  ancestry: EUR
+
+pipeline:
+  steps:
+    - validate
+    - munge
+    - ldsc
+    - gsem
+  run_up_to: munge
+
+reference:
+  hm3: data/reference/w_hm3.snplist
+  ld_scores: data/reference/eur_w_ld_chr
+  regression_weights: data/reference/wieghts_hm3_no_MHC/weights.hm3_noMHC.
+
+
+# NOTE: `prevalence` = POPULATION prevalence (how common the trait is in the
+# general population), used for the liability-scale conversion.
+# The SAMPLE prevalence is computed in genomicSEM.R as ncase / (ncase + ncontrol).
+traits:
+
+  migraine_aura:
+    file: data/raw/Migraine_with_aura.cl.txt.gz
+    munged_file: data/munging/migraine_aura.sumstats.gz
+    gsem_name: ma
+    type: binary
+    ncase: 16603 # from Bjornsdottir paper
+    ncontrol: 1336517 # from Bjornsdottir paper
+    prevalence: 0.05 # population (lifetime) prevalence, Danish general population: Rasmussen & Olesen 1992, Cephalalgia
+    ancestry: EUR
+    column_map:
+      A2: OA
+      FRQ: EAFrq
+
+  migraine_without_aura:
+    file: data/raw/Migraine_without_aura.cl.txt.gz
+    munged_file: data/munging/migraine_without_aura.sumstats.gz
+    gsem_name: mo
+    type: binary
+    ncase: 11718 # Bjornsdottir paper
+    ncontrol: 1330747 # Bjornsdottir paper
+    prevalence: 0.08 # population (lifetime) prevalence, Danish general population: Rasmussen & Olesen 1992, Cephalalgia
+    ancestry: EUR
+    column_map:
+      A2: OA
+      FRQ: EAFrq
+
+  ischemic_stroke:
+    file: data/raw/GCST90104540_IS_EU.h.tsv.gz
+    munged_file: data/munging/ischemic_stroke.sumstats.gz
+    gsem_name: is
+    type: binary
+    ncase: 62100 # Mishra paper
+    ncontrol: 1234808 # Mishra paper
+    prevalence: 0.02 # population (lifetime) prevalence of IS, as used for liability h2 in Holliday et al. 2015, Stroke
+    ancestry: EUR
+    column_map:
+      FRQ: effect_allele_frequency
+
+  cardioembolic_stroke:
+    file: data/raw/GCST90104541_CES_EU.h.tsv.gz
+    munged_file: data/munging/cardioembolic_stroke.sumstats.gz
+    gsem_name: ces
+    type: binary
+    ncase: 10804 # Mishra paper
+    ncontrol: 1234804 # Mishra paper
+    prevalence: 0.004 # each major IS subtype ~20% of IS: 0.2 x 2% (Holliday et al. 2015, Stroke)
+    ancestry: EUR
+    column_map:
+      FRQ: effect_allele_frequency
+
+  small_vessel_stroke:
+    file: data/raw/GCST90104543_SVS_EU.h.tsv.gz
+    munged_file: data/munging/small_vessel_stroke.sumstats.gz
+    gsem_name: svs
+    type: binary
+    ncase: 6811 # Mishra paper
+    ncontrol: 1234808 # Mishra paper
+    prevalence: 0.004 # each major IS subtype ~20% of IS: 0.2 x 2% (Holliday et al. 2015, Stroke)
+    ancestry: EUR
+    column_map:
+      FRQ: effect_allele_frequency
+
+  large_artery_stroke:
+    file: data/raw/GCST90104542_LAS_EU.h.tsv.gz
+    munged_file: data/munging/large_artery_stroke.sumstats.gz
+    gsem_name: las
+    type: binary
+    ncase: 6399 # Mishra paper
+    ncontrol: 1234808 # Mishra paper
+    prevalence: 0.004 # each major IS subtype ~20% of IS: 0.2 x 2% (Holliday et al. 2015, Stroke)
+    ancestry: EUR
+    column_map:
+      FRQ: effect_allele_frequency
+
+  transient_ischemic_attack:
+    file: data/preprocessed/TIA_Stage1_EUR_ldsc.tsv.gz # Converted Chr:Pos to RSID using the 1000G reference panel - from Shuyuan Paper
+    munged_file: data/munging/transient_ischemic_attack.sumstats.gz
+    gsem_name: tia
+    type: binary
+    ncase: 58976 # Shuyuan paper
+    ncontrol: 1273477 # Shuyuan paper
+    prevalence: 0.0185 # pooled European prevalence of TIA: Jiang et al. 2026, BMC Neurology | in Hu2026 paper - TIA prevalence 2.3%
+    ancestry: EUR
+    column_map:
+      FRQ: Freq
+
+  endometriosis:
+    file: data/raw/GCST90269970_EMS_EU.h.tsv.gz
+    munged_file: data/munging/endometriosis.sumstats.gz
+    gsem_name: ems
+    ancestry: EUR
+    ncase: 21779
+    ncontrol: 449087
+    column_map:
+      FRQ: effect_allele_frequency

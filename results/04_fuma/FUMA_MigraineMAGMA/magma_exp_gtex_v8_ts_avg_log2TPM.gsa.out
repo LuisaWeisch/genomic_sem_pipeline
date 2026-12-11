@@ -1,0 +1,60 @@
+# MEAN_SAMPLE_SIZE = 3369
+# TOTAL_GENES = 16219
+# TEST_DIRECTION = one-sided, positive (set), one-sided, positive (covar)
+# CONDITIONED_INTERNAL = gene size, gene density, inverse mac, log(gene size), log(gene density), log(inverse mac)
+# CONDITIONED_HIDDEN = Average (covar)
+VARIABLE                             TYPE  NGENES         BETA     BETA_STD           SE            P FULL_NAME
+Adipose_Subcutaneous                COVAR   16219    0.0059275     0.011716     0.011452      0.30237 Adipose_Subcutaneous
+Adipose_Visceral_Omentum            COVAR   16219     0.015194     0.029204     0.011881      0.10048 Adipose_Visceral_Omentum
+Adrenal_Gland                       COVAR   16219  -0.00053168   -0.0010164     0.010623      0.51996 Adrenal_Gland
+Artery_Aorta                        COVAR   16219     0.008951     0.018113      0.01092       0.2062 Artery_Aorta
+Artery_Coronary                     COVAR   16219     0.016037     0.031602     0.012621      0.10194 Artery_Coronary
+Artery_Tibial                       COVAR   16219     0.019232     0.039294     0.010614        0.035 Artery_Tibial
+Bladder                             COVAR   16219    0.0098218      0.01892      0.01381      0.23848 Bladder
+Brain_Amygdala                      COVAR   16219   -0.0084291      -0.0142    0.0083237      0.84438 Brain_Amygdala
+Brain_Anterior_cingulate_cor...     COVAR   16219   -0.0091492    -0.015991    0.0076751      0.88337 Brain_Anterior_cingulate_cortex_BA24
+Brain_Caudate_basal_ganglia         COVAR   16219   -0.0099858    -0.017052    0.0083441      0.88429 Brain_Caudate_basal_ganglia
+Brain_Cerebellar_Hemisphere         COVAR   16219    -0.010937    -0.021776    0.0064762      0.95437 Brain_Cerebellar_Hemisphere
+Brain_Cerebellum                    COVAR   16219   -0.0090448    -0.017799    0.0066915      0.91175 Brain_Cerebellum
+Brain_Cortex                        COVAR   16219   -0.0068472    -0.012354    0.0075977      0.81626 Brain_Cortex
+Brain_Frontal_Cortex_BA9            COVAR   16219   -0.0085744    -0.015632    0.0073143      0.87945 Brain_Frontal_Cortex_BA9
+Brain_Hippocampus                   COVAR   16219   -0.0076382    -0.012782    0.0084784      0.81617 Brain_Hippocampus
+Brain_Hypothalamus                  COVAR   16219    -0.012229    -0.020785     0.008615      0.92211 Brain_Hypothalamus
+Brain_Nucleus_accumbens_basa...     COVAR   16219    -0.011492    -0.019713    0.0080612      0.92299 Brain_Nucleus_accumbens_basal_ganglia
+Brain_Putamen_basal_ganglia         COVAR   16219     -0.01007     -0.01695    0.0084088      0.88445 Brain_Putamen_basal_ganglia
+Brain_Spinal_cord_cervical_c...     COVAR   16219   -0.0079711    -0.014166    0.0091048      0.80934 Brain_Spinal_cord_cervical_c-1
+Brain_Substantia_nigra              COVAR   16219   -0.0093745    -0.015951    0.0090996      0.84853 Brain_Substantia_nigra
+Breast_Mammary_Tissue               COVAR   16219    0.0064949     0.012345     0.013402      0.31398 Breast_Mammary_Tissue
+Cells_Cultured_fibroblasts          COVAR   16219     0.011672     0.024872    0.0069602     0.046791 Cells_Cultured_fibroblasts
+Cells_EBV-transformed_lympho...     COVAR   16219   0.00053205    0.0011574    0.0051711      0.45903 Cells_EBV-transformed_lymphocytes
+Cervix_Ectocervix                   COVAR   16219    0.0017089    0.0033109     0.012903      0.44732 Cervix_Ectocervix
+Cervix_Endocervix                   COVAR   16219    0.0026479    0.0051752     0.012317       0.4149 Cervix_Endocervix
+Colon_Sigmoid                       COVAR   16219     0.015556     0.030118     0.013293      0.12095 Colon_Sigmoid
+Colon_Transverse                    COVAR   16219     0.003466    0.0062937     0.012365      0.38962 Colon_Transverse
+Esophagus_Gastroesophageal_J...     COVAR   16219     0.019698      0.03839     0.013563     0.073208 Esophagus_Gastroesophageal_Junction
+Esophagus_Mucosa                    COVAR   16219   -0.0022088   -0.0042276    0.0081853      0.60636 Esophagus_Mucosa
+Esophagus_Muscularis                COVAR   16219     0.021505     0.042008     0.013135     0.050807 Esophagus_Muscularis
+Fallopian_Tube                      COVAR   16219     0.013613     0.026072     0.012517      0.13841 Fallopian_Tube
+Heart_Atrial_Appendage              COVAR   16219     0.014738     0.026208     0.010116     0.072574 Heart_Atrial_Appendage
+Heart_Left_Ventricle                COVAR   16219     0.016799     0.027791     0.009671     0.041195 Heart_Left_Ventricle
+Kidney_Cortex                       COVAR   16219    0.0064701     0.011226    0.0095459      0.24896 Kidney_Cortex
+Kidney_Medulla                      COVAR   16219    0.0014927    0.0027246    0.0098712       0.4399 Kidney_Medulla
+Liver                               COVAR   16219    0.0052535    0.0093876    0.0067099      0.21683 Liver
+Lung                                COVAR   16219    0.0011774    0.0022478    0.0098186      0.45228 Lung
+Minor_Salivary_Gland                COVAR   16219   -0.0054658    -0.010054     0.010273      0.70266 Minor_Salivary_Gland
+Muscle_Skeletal                     COVAR   16219    0.0042652    0.0080299    0.0073427      0.28067 Muscle_Skeletal
+Nerve_Tibial                        COVAR   16219   0.00021015   0.00041804      0.01072      0.49218 Nerve_Tibial
+Ovary                               COVAR   16219    0.0018758    0.0037665     0.010188      0.42696 Ovary
+Pancreas                            COVAR   16219  -0.00094742   -0.0015688    0.0088691      0.54253 Pancreas
+Pituitary                           COVAR   16219   -0.0068554    -0.012593    0.0095933      0.76257 Pituitary
+Prostate                            COVAR   16219    0.0057556     0.010773     0.012772      0.32612 Prostate
+Skin_Not_Sun_Exposed_Suprapu...     COVAR   16219   0.00093238    0.0017816    0.0082941      0.45525 Skin_Not_Sun_Exposed_Suprapubic
+Skin_Sun_Exposed_Lower_leg          COVAR   16219    0.0032768    0.0062954    0.0083183      0.34682 Skin_Sun_Exposed_Lower_leg
+Small_Intestine_Terminal_Ile...     COVAR   16219   -0.0061265    -0.011115     0.010229      0.72539 Small_Intestine_Terminal_Ileum
+Spleen                              COVAR   16219  -0.00074711   -0.0014657    0.0078629      0.53785 Spleen
+Stomach                             COVAR   16219      0.00323    0.0058009     0.012823      0.40056 Stomach
+Testis                              COVAR   16219    0.0090776     0.015468    0.0059427     0.063324 Testis
+Thyroid                             COVAR   16219    -0.010475    -0.020504     0.010329      0.84471 Thyroid
+Uterus                              COVAR   16219    0.0012755    0.0025718     0.011572      0.45612 Uterus
+Vagina                              COVAR   16219   -0.0078781    -0.014877     0.011857      0.74679 Vagina
+Whole_Blood                         COVAR   16219    0.0013646    0.0024477    0.0060306      0.41049 Whole_Blood

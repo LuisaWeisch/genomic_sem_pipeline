@@ -1,0 +1,47 @@
+*********************************************************************
+* LD Score Regression (LDSC)
+* Version 1.0.1
+* (C) 2014-2019 Brendan Bulik-Sullivan and Hilary Finucane
+* Broad Institute of MIT and Harvard / MIT Department of Mathematics
+* GNU General Public License v3
+*********************************************************************
+Call: 
+./munge_sumstats.py \
+--out data/munging/cardioembolic_stroke \
+--merge-alleles /home/luisa/Documents/RH/genomic_sem_pipeline/data/reference/eur_w_ld_chr/w_hm3.snplist \
+--N-con 1234804.0 \
+--chunksize 50000 \
+--N-cas 10804.0 \
+--sumstats /home/luisa/Documents/RH/genomic_sem_pipeline/data/raw/GCST90104541_CES_EU.h.tsv.gz 
+
+Interpreting column names as follows:
+effect_allele:	Allele 1, interpreted as ref allele for signed sumstat.
+p_value:	p-Value
+other_allele:	Allele 2, interpreted as non-ref allele for signed sumstat.
+beta:	[linear/logistic] regression coefficient (0 --> no effect; above 0 --> A1 is trait/risk increasing)
+rsid:	Variant ID (e.g., rs number)
+
+Reading list of SNPs for allele merge from /home/luisa/Documents/RH/genomic_sem_pipeline/data/reference/eur_w_ld_chr/w_hm3.snplist
+Read 1217311 SNPs for allele merge.
+Reading sumstats from /home/luisa/Documents/RH/genomic_sem_pipeline/data/raw/GCST90104541_CES_EU.h.tsv.gz into memory 50000 SNPs at a time.
+Read 6646788 SNPs from --sumstats file.
+Removed 5487108 SNPs not in --merge-alleles.
+Removed 0 SNPs with missing values.
+Removed 0 SNPs with INFO <= 0.9.
+Removed 0 SNPs with MAF <= 0.01.
+Removed 0 SNPs with out-of-bounds p-values.
+Removed 1 variants that were not SNPs or were strand-ambiguous.
+1159679 SNPs remain.
+Removed 0 SNPs with duplicated rs numbers (1159679 SNPs remain).
+Median value of beta was 0.0011, which seems sensible.
+Removed 4 SNPs whose alleles did not match --merge-alleles (1159675 SNPs remain).
+Writing summary statistics for 1217311 SNPs (1159675 with nonmissing beta) to data/munging/cardioembolic_stroke.sumstats.gz.
+
+Metadata:
+Mean chi^2 = 1.137
+Lambda GC = 1.115
+Max chi^2 = 209.461
+66 Genome-wide significant SNPs (some may have been removed by filtering).
+
+Conversion finished at Wed Sep  9 10:56:41 2026
+Total time elapsed: 1.0m:3.31s

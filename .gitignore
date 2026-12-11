@@ -1,0 +1,26 @@
+# External tools (cloned separately, see README)
+ldsc/
+
+# Summary statistics and reference panels (not redistributed)
+data/raw/
+data/preprocessed/
+data/lifted/
+data/chains/
+data/reference/
+data/munging/*.sumstats.gz
+data/mvgwas/*.tsv
+data/mvgwas/*.rds
+data/mvgwas/full_run/
+
+# Large regenerated files
+results/03_mvgwas/*.txt
+results/03_mvgwas/*.txt.gz
+results/03_mvgwas/*.sumstats.gz
+results/04_fuma/*/magma.genes.raw
+
+# System / editor
+.DS_Store
+__pycache__/
+.Rhistory
+.RData
+.ipynb_checkpoints/

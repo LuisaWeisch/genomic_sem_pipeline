@@ -1,0 +1,126 @@
+# Genomic SEM: migraine subtypes vs ischaemic stroke / TIA
+#
+# Step 3 (ldsc) estimates S and V for the traits listed below.
+# Step 4 (usermodel) fits every `modelN` entry to that S and V.
+# Trait IDs and their metadata (files, N, prevalences) live in project.yaml.
+
+genomic_sem:
+  # Core analysis: the four traits of the main research question.
+  # Keep this list to the traits used in the models below, so S and V
+  # contain exactly these traits.
+  traits:
+    - migraine_aura
+    - migraine_without_aura
+    - ischemic_stroke
+    - transient_ischemic_attack
+
+  # Stroke subtypes, for a later follow-up analysis (not in the core models):
+  #   - cardioembolic_stroke
+  #   - small_vessel_stroke
+  #   - large_artery_stroke
+  # Note: IS cases include the subtype cases, so IS and its subtypes should
+  # not be modelled together as if they were independent traits.
+
+  # stand: true ADDS standardized matrices (S_Stand = rg matrix, V_Stand) to
+  # the ldsc() output. S and V themselves stay covariance matrices, and
+  # usermodel() fits the models to S and V.
+  stand: true
+
+  analysis:
+    type: genetic_correlations
+    output_prefix: stroke_migraine_rg
+    output_dir: data/gsem
+    log_file: data/gsem/stroke_migraine_models.log
+
+  trait_labels:
+    migraine_aura: MA
+    migraine_without_aura: MO
+    ischemic_stroke: IS
+    transient_ischemic_attack: TIA
+
+  # ---------------------------------------------------------------------------
+  # Models (lavaan syntax). Names must match `gsem_name` in project.yaml.
+  #   =~   "factor is measured by"      e.g.  F =~ ma + mo
+  #   ~~   "covaries with"              e.g.  F1 ~~ F2
+  #   0*   fix a parameter to 0
+  #   a*   label a parameter; two parameters with the same label are equal
+  # All models are fitted with std.lv = TRUE (factor variances fixed to 1).
+  #
+  # Degrees of freedom: S has 10 unique values (4 h2 + 6 covariances).
+  # df = 10 - number of estimated parameters. Fit can only be tested if df > 0.
+  #
+  # Why `a*ma + a*mo`: a factor with only two traits is not identified on its
+  # own (two loadings, one covariance). Setting the two loadings equal fixes
+  # that. Assumption: MA and MO depend equally strongly on the migraine factor.
+  # ---------------------------------------------------------------------------
+
+  # Model 1: one common genetic factor behind all four traits.  df = 2
+  model1: |
+    F =~ ma + mo + is + tia
+
+  # Model 2: a migraine factor and a vascular factor that may correlate.
+  # Implies MA and MO relate to stroke/TIA only through the factor
+  # correlation, so in the same proportion.  df = 2
+  model2: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ is + tia
+    Migraine ~~ Vascular
+
+  # Model 3: as model 2, plus MA also loads on the vascular factor
+  # (MA has its own genetic link to stroke/TIA, beyond what it shares with MO).
+  # df = 1
+  model3: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ is + tia + ma
+    Migraine ~~ Vascular
+
+  # Model 4: MA cross-loads, factors uncorrelated. MA's cross-loading is the
+  # ONLY bridge between migraine and stroke genetics; MO-stroke is predicted
+  # to be 0. Directly tests the main hypothesis.  df = 2
+  model4: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ is + tia + ma
+    Migraine ~~ 0*Vascular
+
+  # Models 5 and 6: models 3 and 4 gave TIA a NEGATIVE residual variance
+  # (standardized TIA loading ~1.4, which is impossible: a Heywood case).
+  # Same models, but TIA's residual variance is kept above zero.
+  # Run on 2026-10-05: models 3/4 fit well only because of this impossible value.
+
+  # Model 5: model 4 (MA cross-loads, factors uncorrelated) + TIA residual > 0
+  model5: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ is + tia + ma
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  # Model 6: model 3 (MA cross-loads, factors correlated) + TIA residual > 0
+  model6: |
+    Migraine =~ a*ma + a*mo
+    Vascular =~ is + tia + ma
+    Migraine ~~ Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+
+  model7: |
+    Migraine =~ ma + mo
+    Vascular =~ is + tia + ma
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    r > 0.001
+
+  model8: |
+    Migraine =~ a*ma + A*mo
+    Vascular =~ b*is + b*tia + ma
+    Migraine ~~ 0*Vascular
+    tia ~~ r*tia
+    r > 0.001
+    ma ~~ c*ma
+    c > .001
+
+  # If a model gives a negative residual variance (Heywood case), constrain it,
+  # e.g. add these two lines to that model:
+  #   ma ~~ r*ma
+  #   r > 0.001
