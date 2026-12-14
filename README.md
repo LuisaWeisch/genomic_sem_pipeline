@@ -65,44 +65,40 @@ final_report/
 │   ├── munging/                       munge_sumstats logs
 │   ├── gsem/<set>/                    S and V matrices, ldsc() logs per analysis
 │   └── mvgwas/                        Q_SNP check of top SNPs
-├── outputs/
-│   └── gsem_models_<set>/             parameter estimates and fit table per analysis
-└── results/                           tables and figures used in the report
-    ├── 01_manhattan/
-    ├── 02_ldsc/
-    ├── 03_mvgwas/
-    ├── 05_report_figures/
-    ├── gsem_summary/                  gsem_all_models.xlsx
-    ├── ldsc/                          four core traits
-    └── ldsc_all_traits/
+└── outputs/                           all tables and figures (figures/ = plots)
+    ├── 01_manhattan/                  Manhattan plot, λ_GC, shared significant SNPs
+    ├── 02_ldsc/                       LDSC regression check (+ figures/)
+    │   ├── core_traits/               h², r_g, EFA for MA, MO, IS, TIA (+ figures/)
+    │   └── all_traits/                the same for all seven traits (+ figures/)
+    ├── 03_gsem/
+    │   ├── gsem_all_models.xlsx       fit table across all analyses
+    │   └── <set>/                     estimates and fit table per analysis
+    └── 04_mvgwas/                     loci, N_hat, lead SNPs, factor LDSC logs (+ figures/)
 ```
 
-The `<set>` folders are `all_traits` (data only), the primary analysis
-(`data/gsem/`, `outputs/gsem_models/`), `tia_crossload`, `subtypes`,
-`subtypes_tia_crossload`, `subtypes_noTIA` and `subtypes_alt`.
-
+`<set>` is listed in Section 3. [Genomic SEM](https://github.com/LuisaWeisch/genomic_sem_pipeline#3-genomic-sem) 
 ## Pipeline and run order
 
 All scripts are run from the repository root.
 
 ### 1. Preprocessing and munging
 
-| Script | What it does |
-|---|---|
-| `scripts/01_preprocessing_munging/prepare_tia_ldsc.py` | Adds rsIDs to the TIA GWAS (matched on GRCh37 CHR:BP to the LDSC reference) |
-| `scripts/01_preprocessing_munging/validate.py` | Harmonises column names, rescales MA/MO allele frequencies, adds N from `project.yaml` → `data/preprocessed/` |
-| `scripts/01_preprocessing_munging/run_pipeline.py` | Runs `validate.py` and `ldsc/munge_sumstats.py` (HapMap3 SNPs) → `data/munging/` |
+| Script | What it does | Output |
+|---|---|---|
+| `scripts/01_preprocessing_munging/prepare_tia_ldsc.py` | Adds rsIDs to the TIA GWAS (matched on GRCh37 CHR:BP to the LDSC reference) | `data/preprocessed/TIA_Stage1_EUR_ldsc.tsv.gz` |
+| `scripts/01_preprocessing_munging/validate.py` | Harmonises column names, rescales MA/MO allele frequencies, adds N from `project.yaml` | `data/preprocessed/` |
+| `scripts/01_preprocessing_munging/run_pipeline.py` | Preprocess step for LDSC - Runs `validate.py` and `ldsc/munge_sumstats.py` on `data/preprocessed` files (HapMap3 SNPs) | `data/munging/` |
 
 ### 2. Descriptive analysis and LDSC
 
 | Script | Output |
 |---|---|
-| `scripts/00_helpers_plotting/01_Manhatten.R` | `results/01_manhattan/` (Manhattan plots, λ_GC, shared loci) |
-| `scripts/00_helpers_plotting/02_ldsc_regression_plot.R` | `results/02_ldsc/` (binned χ² vs LD score) |
+| `scripts/00_helpers_plotting/01_Manhatten.R` | `outputs/01_manhattan/` (Manhattan plots, λ_GC, shared loci) |
+| `scripts/00_helpers_plotting/02_ldsc_regression_plot.R` | `outputs/02_ldsc/` (binned χ² vs LD score) |
 | `scripts/02_ldsc/ldsc_all_traits.R` | `data/gsem/all_traits/` (multivariate LDSC on all traits) |
-| `scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds results/ldsc_all_traits` | h², r_g heatmap, eigenvalues, EFA |
-| `scripts/02_ldsc/ldsc_trait_table.R` | `results/ldsc_all_traits/ldsc_trait_table.csv` (h², intercept, ratio per trait) |
-| `scripts/02_ldsc/ldsc_summary.R` | `results/ldsc/` (the same for the four core traits) |
+| `scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds outputs/02_ldsc/all_traits` | h², r_g heatmap, eigenvalues, EFA |
+| `scripts/02_ldsc/ldsc_trait_table.R` | `outputs/02_ldsc/all_traits/ldsc_trait_table.csv` (h², intercept, ratio per trait) |
+| `scripts/02_ldsc/ldsc_summary.R` | `outputs/02_ldsc/core_traits/` (the same for the four core traits) |
 | `scripts/00_helpers_plotting/03_eigenvalues.R` | scree plot |
 
 ### 3. Genomic SEM
@@ -117,12 +113,12 @@ Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes.yaml            
 Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes_tia_crossload.yaml   # D: as B, subtype set
 Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes_noTIA.yaml           # E: subtypes without TIA
 Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes_altmodels.yaml       # F: alternative MA-vascular architectures
-python  scripts/03_genomicSEM/collect_gsem_results.py                                # all sets -> results/gsem_summary/gsem_all_models.xlsx
+python  scripts/03_genomicSEM/collect_gsem_results.py                                # all sets -> outputs/03_gsem/gsem_all_models.xlsx
 ```
 
 Each run writes S, V and the log to `data/gsem/<set>/` and the estimates and
-fit table to `outputs/gsem_models_<set>/`. The workbook
-`results/gsem_summary/gsem_all_models.xlsx` has one fit table across all
+fit table to `outputs/03_gsem/<set>/`. The workbook
+`outputs/03_gsem/gsem_all_models.xlsx` has one fit table across all
 sets, including admissibility checks (negative residuals, standardized
 values above 1, estimates at a bound).
 
@@ -135,10 +131,10 @@ values above 1, estimates at a bound).
 | `scripts/04_mvGWAS/03_top_snps_and_QSNP.R` | Common vs independent pathway on top SNPs, Q_SNP |
 | `scripts/04_mvGWAS/04_full_run_userGWAS.R` | Full run per chromosome (~40 h; resumable) |
 | `scripts/04_mvGWAS/05_combine_results.R` | Combines chromosomes, Q_SNP |
-| `scripts/04_mvGWAS/06_filter_loci_plots.R` | QC filter, loci, Manhattan/QQ → `results/03_mvgwas/` |
-| `scripts/00_helpers_plotting/04_mvgwas_report_figures.py` | Plots for mvGWAS -> `results/05_report_figures/` |
+| `scripts/04_mvGWAS/06_filter_loci_plots.R` | QC filter, loci, Manhattan/QQ → `outputs/04_mvgwas/` |
+| `scripts/00_helpers_plotting/04_mvgwas_report_figures.py` | Plots for mvGWAS -> `outputs/04_mvgwas/figures/` |
 
 ## Not included
 
 - Raw, preprocessed and munged summary statistics, reference panels (licence and size).
-- Full multivariate GWAS output (`data/mvgwas/full_run/`, `mvgwas_*.tsv`) and factor sumstats in `results/03_mvgwas/`.
+- Full multivariate GWAS output (`data/mvgwas/full_run/`, `mvgwas_*.tsv`) and factor sumstats in `outputs/04_mvgwas/`.
