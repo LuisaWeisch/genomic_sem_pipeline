@@ -6,7 +6,7 @@
 # instead of scrolling through the terminal / log file.
 #
 # INPUT
-#   data/gsem/ldsc_output.rds   (saved by scripts/genomicSEM.R, needs stand = TRUE)
+#   data/gsem/ldsc_output.rds   (saved by scripts/03_genomicSEM/genomicSEM.R, needs stand = TRUE)
 #
 # OUTPUT (all in outputs/ldsc/)
 #   h2_table.csv          SNP heritability per trait (liability scale) + LDSC intercept
@@ -18,7 +18,7 @@
 #   efa_factor_cor_kF.csv factor correlations for k = 2, 3 factors (promax)
 #
 # RUN (from the project root)
-#   Rscript scripts/ldsc_summary.R
+#   Rscript scripts/02_ldsc/ldsc_summary.R
 #
 # This script does NOT rerun LDSC. It only reads the saved object, so you can
 # tweak the plot as often as you like in a few seconds.
@@ -32,16 +32,16 @@ suppressPackageStartupMessages({
 # ---- 1. Paths ---------------------------------------------------------------
 # Everything is relative to the project root, so the script works on both the
 # Mac and the Linux machine as long as you run it from the project folder.
-# Optional arguments: Rscript scripts/ldsc_summary.R [ldsc_output.rds] [out_dir]
-# e.g. for the all-traits run from scripts/ldsc_all_traits.R:
-#   Rscript scripts/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds results/ldsc_all_traits
+# Optional arguments: Rscript scripts/02_ldsc/ldsc_summary.R [ldsc_output.rds] [out_dir]
+# e.g. for the all-traits run from scripts/02_ldsc/ldsc_all_traits.R:
+#   Rscript scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds results/ldsc_all_traits
 args     <- commandArgs(trailingOnly = TRUE)
 rds_path <- if (length(args) >= 1) args[1] else "data/gsem/ldsc_output.rds"
 out_dir  <- if (length(args) >= 2) args[2] else "results/ldsc"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 if (!file.exists(rds_path)) {
-  stop("Cannot find ", rds_path, ". Run scripts/genomicSEM.R first (it saves this file).")
+  stop("Cannot find ", rds_path, ". Run scripts/03_genomicSEM/genomicSEM.R first (it saves this file).")
 }
 ldsc_out <- readRDS(rds_path)
 

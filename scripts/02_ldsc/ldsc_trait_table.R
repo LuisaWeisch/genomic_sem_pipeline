@@ -10,8 +10,8 @@
 # parses the log, and takes liability h2 (+ SE) from the saved .rds.
 #
 # RUN (from the project root)
-#   Rscript scripts/ldsc_trait_table.R [ldsc_dir] [rds] [out_csv]
-# Defaults are the all-traits run from scripts/ldsc_all_traits.R:
+#   Rscript scripts/02_ldsc/ldsc_trait_table.R [ldsc_dir] [rds] [out_csv]
+# Defaults are the all-traits run from scripts/02_ldsc/ldsc_all_traits.R:
 #   ldsc_dir = data/gsem/all_traits
 #   rds      = data/gsem/all_traits/ldsc_output_all_traits.rds
 #   out_csv  = results/ldsc_all_traits/ldsc_trait_table.csv

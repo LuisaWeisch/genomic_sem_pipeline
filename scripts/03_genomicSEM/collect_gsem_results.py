@@ -13,7 +13,7 @@ Output : results/gsem_summary/gsem_all_models.xlsx with the sheets
                        (standardized estimates, STD_Genotype)
 
 Run from the pipeline folder after any model rerun:
-    python3 scripts/collect_gsem_results.py
+    python3 scripts/03_genomicSEM/collect_gsem_results.py
 """
 
 from pathlib import Path

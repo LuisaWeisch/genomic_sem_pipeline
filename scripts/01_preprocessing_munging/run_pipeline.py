@@ -30,7 +30,7 @@ if missing_preprocessed:
     # preprocessed files needed for munging.
     subprocess.check_call([
         sys.executable,
-        "scripts/validate.py",
+        "scripts/01_preprocessing_munging/validate.py",
         "--config",
         "config/project.yaml",
         "--output-dir",

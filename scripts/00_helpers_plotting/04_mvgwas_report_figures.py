@@ -18,7 +18,7 @@
 # Output: results/05_report_figures/  (one PDF + PNG per figure, and
 #         mvgwas_report_numbers.tsv / lead_snp_table.tsv for the tables)
 #
-# Usage: python3 scripts/plotting/04_mvgwas_report_figures.py [project_root]
+# Usage: python3 scripts/00_helpers_plotting/04_mvgwas_report_figures.py [project_root]
 # =============================================================================
 import sys, os
 import numpy as np

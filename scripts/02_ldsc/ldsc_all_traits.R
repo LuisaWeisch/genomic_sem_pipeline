@@ -5,13 +5,13 @@
 # Runs GenomicSEM::ldsc() on EVERY trait in config/project.yaml that has a
 # munged file, not only the four core traits listed in config/gsem.yaml.
 # Used for the overview rg heatmap; the Genomic SEM models still use the
-# 4-trait run from scripts/genomicSEM.R (data/gsem/ldsc_output.rds).
+# 4-trait run from scripts/03_genomicSEM/genomicSEM.R (data/gsem/ldsc_output.rds).
 #
 # Output
 #   data/gsem/all_traits/ldsc_output_all_traits.rds   (+ the ldsc() log)
 #
 # Then make the tables and heatmap with:
-#   Rscript scripts/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds results/ldsc_all_traits
+#   Rscript scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds results/ldsc_all_traits
 #
 # Run from the project root.
 # =============================================================================

@@ -40,10 +40,10 @@ project_path <- file.path(root, "config", "project.yaml")
 
 # Which Genomic SEM config (traits + models) to use. Default: config/gsem.yaml
 #   Rscript: pass it as first argument
-#     Rscript scripts/genomicSEM.R config/gsem_subtypes.yaml
+#     Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes.yaml
 #   RStudio / source(): set gsem_config_file first
 #     gsem_config_file <- "config/gsem_subtypes.yaml"
-#     source("scripts/genomicSEM.R")
+#     source("scripts/03_genomicSEM/genomicSEM.R")
 trailing_args <- commandArgs(trailingOnly = TRUE)
 gsem_config_arg <- if (length(trailing_args)) {
   trailing_args[[1L]]
@@ -163,7 +163,7 @@ print(LDSCoutput)
 print(LDSCoutput$S)
 
 # Save the full LDSC object so it never has to be recomputed just to look at it.
-# scripts/ldsc_summary.R reads this file and writes the h2/rg tables, heatmap
+# scripts/02_ldsc/ldsc_summary.R reads this file and writes the h2/rg tables, heatmap
 # and exploratory factor analysis to outputs/ldsc/.
 gsem_dir <- if (!is.null(gsem_config$analysis$output_dir)) {
   resolve_project_path(gsem_config$analysis$output_dir, root)

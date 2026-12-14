@@ -13,8 +13,8 @@
 #   was running. Just start the script again.
 #
 # Usage:
-#   Rscript scripts/mvgwas/04_full_run_userGWAS.R              # laptop
-#   Rscript scripts/mvgwas/04_full_run_userGWAS.R /path/to/project 32
+#   Rscript scripts/04_mvGWAS/04_full_run_userGWAS.R              # laptop
+#   Rscript scripts/04_mvGWAS/04_full_run_userGWAS.R /path/to/project 32
 #                                                 ^ project root  ^ cores (server)
 #
 # Output: data/mvgwas/full_run/chr<N>_common.rds and chr<N>_indep.rds
