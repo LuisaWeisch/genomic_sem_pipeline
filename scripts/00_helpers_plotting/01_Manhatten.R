@@ -72,7 +72,7 @@ traits <- list(
 
 gw_threshold <- 5e-8    # conventional genome-wide significance
 window_kb    <- 500     # two hits closer than this count as the same locus
-out_dir      <- "results/01_manhattan"
+out_dir      <- "outputs/01_manhattan"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 

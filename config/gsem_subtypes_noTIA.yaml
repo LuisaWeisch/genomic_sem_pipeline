@@ -6,7 +6,7 @@
 # whether the MA -> vascular link holds for the stroke subtypes on their own.
 #
 # Run from the project root:
-#   Rscript scripts/genomicSEM.R config/gsem_subtypes_noTIA.yaml
+#   Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes_noTIA.yaml
 
 genomic_sem:
   traits:
@@ -22,7 +22,7 @@ genomic_sem:
     type: genetic_correlations
     output_prefix: subtypes_noTIA_migraine_rg
     output_dir: data/gsem/subtypes_noTIA
-    model_dir: outputs/gsem_models_subtypes_noTIA
+    model_dir: outputs/03_gsem/subtypes_noTIA
     log_file: data/gsem/subtypes_noTIA/subtypes_noTIA_migraine_models.log
 
   trait_labels:

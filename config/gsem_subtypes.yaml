@@ -5,10 +5,10 @@
 # cases, so IS and its subtypes are not independent traits.
 #
 # Run from the project root:
-#   Rscript scripts/genomicSEM.R config/gsem_subtypes.yaml
+#   Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes.yaml
 #
 # Outputs go to their own folders, so the core (IS) results in data/gsem/ and
-# outputs/gsem_models/ (used by the mvGWAS scripts) are not overwritten.
+# outputs/03_gsem/primary/ (used by the mvGWAS scripts) are not overwritten.
 
 genomic_sem:
   traits:
@@ -25,7 +25,7 @@ genomic_sem:
     type: genetic_correlations
     output_prefix: subtypes_migraine_rg
     output_dir: data/gsem/subtypes
-    model_dir: outputs/gsem_models_subtypes
+    model_dir: outputs/03_gsem/subtypes
     log_file: data/gsem/subtypes/subtypes_migraine_models.log
 
   trait_labels:

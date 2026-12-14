@@ -8,7 +8,7 @@
 # INPUT
 #   data/gsem/ldsc_output.rds   (saved by scripts/03_genomicSEM/genomicSEM.R, needs stand = TRUE)
 #
-# OUTPUT (all in outputs/ldsc/)
+# OUTPUT (all in outputs/02_ldsc/core_traits/ (figures in figures/))
 #   h2_table.csv          SNP heritability per trait (liability scale) + LDSC intercept
 #   rg_table.csv          one row per trait pair: rg, SE, Z, P, FDR, cross-trait intercept
 #   rg_matrix.csv         the same rg values as a square matrix
@@ -34,11 +34,11 @@ suppressPackageStartupMessages({
 # Mac and the Linux machine as long as you run it from the project folder.
 # Optional arguments: Rscript scripts/02_ldsc/ldsc_summary.R [ldsc_output.rds] [out_dir]
 # e.g. for the all-traits run from scripts/02_ldsc/ldsc_all_traits.R:
-#   Rscript scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds results/ldsc_all_traits
+#   Rscript scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds outputs/02_ldsc/all_traits
 args     <- commandArgs(trailingOnly = TRUE)
 rds_path <- if (length(args) >= 1) args[1] else "data/gsem/ldsc_output.rds"
-out_dir  <- if (length(args) >= 2) args[2] else "results/ldsc"
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+out_dir  <- if (length(args) >= 2) args[2] else "outputs/02_ldsc/core_traits"
+dir.create(file.path(out_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
 
 if (!file.exists(rds_path)) {
   stop("Cannot find ", rds_path, ". Run scripts/03_genomicSEM/genomicSEM.R first (it saves this file).")
@@ -171,8 +171,8 @@ p <- ggplot(plot_df, aes(x, y)) +
         plot.subtitle = element_text(colour = "#6b6b68", size = 9),
         legend.title = element_text(colour = "#1f1f1e"))
 
-ggsave(file.path(out_dir, "rg_heatmap.png"), p, width = 7, height = 6.2, dpi = 200)
-ggsave(file.path(out_dir, "rg_heatmap.pdf"), p, width = 7, height = 6.2)
+ggsave(file.path(out_dir, "figures", "rg_heatmap.png"), p, width = 7, height = 6.2, dpi = 200)
+ggsave(file.path(out_dir, "figures", "rg_heatmap.pdf"), p, width = 7, height = 6.2)
 
 # ---- 8. Exploratory factor analysis: which models to propose? ---------------
 # Same idea as the GenomicSEM tutorial: look at the rg matrix before you write

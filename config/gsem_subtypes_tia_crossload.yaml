@@ -4,14 +4,14 @@
 # Question: instead of MA cross-loading on the Vascular factor (models 3-7 in
 # gsem_subtypes.yaml), does TIA share genetics with the Migraine factor?
 # Motivated by the 2-factor EFA of the rg matrix
-# (results/ldsc_all_traits/efa_loadings_2F.csv): TIA loads 0.30 on the
+# (outputs/02_ldsc/all_traits/efa_loadings_2F.csv): TIA loads 0.30 on the
 # migraine factor, MA only 0.12 on the vascular factor, factor r = -0.03.
 #
-#   Rscript scripts/genomicSEM.R config/gsem_subtypes_tia_crossload.yaml
+#   Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes_tia_crossload.yaml
 #
-# Own output folders, so data/gsem/subtypes/ and outputs/gsem_models_subtypes/
+# Own output folders, so data/gsem/subtypes/ and outputs/03_gsem/subtypes/
 # are not touched. S and V are the same as in gsem_subtypes.yaml, so chisq/AIC
-# can be compared with outputs/gsem_models_subtypes/model_fit_comparison.csv.
+# can be compared with outputs/03_gsem/subtypes/model_fit_comparison.csv.
 
 genomic_sem:
   traits:
@@ -28,7 +28,7 @@ genomic_sem:
     type: genetic_correlations
     output_prefix: subtypes_tia_crossload_rg
     output_dir: data/gsem/subtypes_tia_crossload
-    model_dir: outputs/gsem_models_subtypes_tia_crossload
+    model_dir: outputs/03_gsem/subtypes_tia_crossload
     log_file: data/gsem/subtypes_tia_crossload/subtypes_tia_crossload_models.log
 
   trait_labels:

@@ -14,7 +14,7 @@
 # Defaults are the all-traits run from scripts/02_ldsc/ldsc_all_traits.R:
 #   ldsc_dir = data/gsem/all_traits
 #   rds      = data/gsem/all_traits/ldsc_output_all_traits.rds
-#   out_csv  = results/ldsc_all_traits/ldsc_trait_table.csv
+#   out_csv  = outputs/02_ldsc/all_traits/ldsc_trait_table.csv
 # =============================================================================
 
 suppressPackageStartupMessages(library(yaml))
@@ -23,7 +23,7 @@ suppressPackageStartupMessages(library(yaml))
 args     <- commandArgs(trailingOnly = TRUE)
 ldsc_dir <- if (length(args) >= 1) args[1] else "data/gsem/all_traits"
 rds_path <- if (length(args) >= 2) args[2] else file.path(ldsc_dir, "ldsc_output_all_traits.rds")
-out_csv  <- if (length(args) >= 3) args[3] else "results/ldsc_all_traits/ldsc_trait_table.csv"
+out_csv  <- if (length(args) >= 3) args[3] else "outputs/02_ldsc/all_traits/ldsc_trait_table.csv"
 
 log_file <- list.files(ldsc_dir, pattern = "_ldsc\\.log$", full.names = TRUE)
 if (length(log_file) != 1) stop("Expected exactly one *_ldsc.log in ", ldsc_dir, ", found ", length(log_file))

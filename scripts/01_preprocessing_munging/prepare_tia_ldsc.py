@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# ============================================================
+# prepare_tia_ldsc.py 
+
+# Clean and prepare TIA Stage 1 European GWAS summary statistics for LDSC.
+# Maps Chr + BP to rsID using LDSC LD-score files, removes palindromic SNPs,
+# and ensures alleles are oriented to match HapMap3 reference.
+# Check if it is in the same assembly format as the LDSC reference files (GRCh37/hg19).
+# ============================================================
 
 import gzip
 import math

@@ -1,4 +1,5 @@
 #!/usr/bin/env python2
+
 """Run validation and LDSC munging, reusing existing output files."""
 
 import os

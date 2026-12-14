@@ -164,7 +164,7 @@ print(LDSCoutput$S)
 
 # Save the full LDSC object so it never has to be recomputed just to look at it.
 # scripts/02_ldsc/ldsc_summary.R reads this file and writes the h2/rg tables, heatmap
-# and exploratory factor analysis to outputs/ldsc/.
+# and exploratory factor analysis to outputs/02_ldsc/core_traits/ (figures in figures/).
 gsem_dir <- if (!is.null(gsem_config$analysis$output_dir)) {
   resolve_project_path(gsem_config$analysis$output_dir, root)
 } else {
@@ -192,7 +192,7 @@ model_names <- model_names[vapply(model_names, function(name) {
 model_dir <- if (!is.null(gsem_config$analysis$model_dir)) {
   resolve_project_path(gsem_config$analysis$model_dir, root)
 } else {
-  file.path(root, "outputs", "gsem_models")
+  file.path(root, "outputs", "03_gsem", "primary")
 }
 dir.create(model_dir, recursive = TRUE, showWarnings = FALSE)
 

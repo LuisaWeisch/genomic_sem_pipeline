@@ -4,9 +4,9 @@ collect_gsem_results.py
 Collects the results of every Genomic SEM model set (A to F) into ONE Excel
 workbook, so nothing has to be copied by hand.
 
-Input  : outputs/gsem_models*/model_fit_comparison.csv   (fit per model)
-         outputs/gsem_models*/modelN_results.csv         (estimates per model)
-Output : results/gsem_summary/gsem_all_models.xlsx with the sheets
+Input  : outputs/03_gsem/<set>/model_fit_comparison.csv   (fit per model)
+         outputs/03_gsem/<set>/modelN_results.csv         (estimates per model)
+Output : outputs/03_gsem/gsem_all_models.xlsx with the sheets
            Fit         one row per model: chi2, df, AIC, CFI, SRMR + admissibility checks
            Estimates   one row per parameter per model (long format, use Excel filters)
            A ... F     one sheet per set: parameters as rows, models as columns
@@ -20,17 +20,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OUTPUTS = Path("outputs")
-OUTFILE = Path("results/gsem_summary/gsem_all_models.xlsx")
+OUTPUTS = Path("outputs/03_gsem")
+OUTFILE = Path("outputs/03_gsem/gsem_all_models.xlsx")
 
 # Set letter -> output folder (same letters as in the report)
 SETS = {
-    "A": "gsem_models",
-    "B": "gsem_models_tia_crossload",
-    "C": "gsem_models_subtypes",
-    "D": "gsem_models_subtypes_tia_crossload",
-    "E": "gsem_models_subtypes_noTIA",
-    "F": "gsem_models_subtypes_alt",
+    "A": "primary",
+    "B": "tia_crossload",
+    "C": "subtypes",
+    "D": "subtypes_tia_crossload",
+    "E": "subtypes_noTIA",
+    "F": "subtypes_alt",
 }
 
 NUMERIC = ["Unstand_Est", "Unstand_SE", "STD_Genotype", "STD_Genotype_SE", "STD_All", "p_value"]

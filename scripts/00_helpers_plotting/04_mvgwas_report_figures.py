@@ -5,8 +5,7 @@
 # Reads the finished pipeline output (nothing is re-estimated):
 #   data/mvgwas/mvgwas_Migraine.tsv, mvgwas_Vascular.tsv   (script 05)
 #   data/mvgwas/{ma,mo,is,tia}_clean.tsv                    (script 01, input GWAS)
-#   results/03_mvgwas/loci_*.tsv                            (script 06)
-#   results/04_fuma/summary/*                               (FUMA / MAGMA)
+#   outputs/04_mvgwas/loci_*.tsv                            (script 06)
 #
 # QC: the same filter as scripts 06 and 07. A SNP is kept only if it is in
 # both migraine input files after script 01, which already removed SNPs with
@@ -15,7 +14,7 @@
 # Naming: in the code and file names the second factor is still called
 # "Vascular"; in the report it is the "Cortical factor".
 #
-# Output: results/05_report_figures/  (one PDF + PNG per figure, and
+# Output: outputs/04_mvgwas/ (figures in figures/)  (one PDF + PNG per figure, and
 #         mvgwas_report_numbers.tsv / lead_snp_table.tsv for the tables)
 #
 # Usage: python3 scripts/00_helpers_plotting/04_mvgwas_report_figures.py [project_root]
@@ -30,8 +29,9 @@ from matplotlib.colors import TwoSlopeNorm
 from scipy import stats
 
 root = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
-out = os.path.join(root, "results/05_report_figures")
-os.makedirs(out, exist_ok=True)
+out = os.path.join(root, "outputs/04_mvgwas")
+fig_dir = os.path.join(out, "figures")
+os.makedirs(fig_dir, exist_ok=True)
 
 GW = 5e-8                                   # genome-wide significance
 COL = {"Migraine": "#534AB7", "Vascular": "#0F6E56", "het": "#C0392B",
@@ -41,8 +41,8 @@ plt.rcParams.update({"font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "pdf.fonttype": 42})
 
 def save(fig, name):
-    fig.savefig(os.path.join(out, name + ".pdf"), bbox_inches="tight", dpi=300)
-    fig.savefig(os.path.join(out, name + ".png"), bbox_inches="tight", dpi=200)
+    fig.savefig(os.path.join(fig_dir, name + ".pdf"), bbox_inches="tight", dpi=300)
+    fig.savefig(os.path.join(fig_dir, name + ".png"), bbox_inches="tight", dpi=200)
     plt.close(fig)
     print("saved", name)
 
@@ -80,7 +80,7 @@ for f in fac:
     fac[f] = fac[f][fac[f].SNP.isin(ok)].reset_index(drop=True)
 n_qc = len(fac["Migraine"])
 
-loci = {f: pd.read_csv(os.path.join(root, f"results/03_mvgwas/loci_{f}.tsv"), sep="\t")
+loci = {f: pd.read_csv(os.path.join(root, f"outputs/04_mvgwas/loci_{f}.tsv"), sep="\t")
         for f in ["Migraine", "Vascular"]}
 
 # -----------------------------------------------------------------------------
@@ -306,30 +306,4 @@ ax.set_xlabel(r"$-\log_{10}(p)$, best SNP within $\pm$500 kb of the lead SNP")
 ax.legend(frameon=False, fontsize=7, loc="lower right", ncol=1)
 save(fig, "fig_mvgwas_multivariate_gain")
 
-# -----------------------------------------------------------------------------
-# Figure 7. MAGMA genes and gene sets
-# -----------------------------------------------------------------------------
-summ = os.path.join(root, "results/04_fuma/summary")
-gM = pd.read_csv(os.path.join(summ, "Migraine_magma_significant_genes.tsv"), sep="\t")
-gV = pd.read_csv(os.path.join(summ, "Vascular_magma_significant_genes.tsv"), sep="\t")
-gs = pd.read_csv(os.path.join(summ, "Vascular_genesets.tsv"), sep="\t").head(8)
-gcol = "SYMBOL" if "SYMBOL" in gM.columns else gM.columns[0]
-fig, axes = plt.subplots(1, 3, figsize=(11, 4.6), gridspec_kw={"width_ratios": [1, 1.2, 1.6]})
-for ax, g, f, n in [(axes[0], gM, "Migraine", 8), (axes[1], gV, "Vascular", 20)]:
-    g = g.sort_values("P").head(n)[::-1]
-    ax.barh(g[gcol], -np.log10(g.P), color=COL[f])
-    ax.axvline(-np.log10(0.05 / 17478), color="#999", ls="--", lw=0.7)
-    ax.set_title(f"{LABEL[f]}: MAGMA genes" + (f" (top {n} of {len(gV)})" if f == "Vascular" else ""),
-                 fontsize=9, color=COL[f])
-    ax.set_xlabel(r"$-\log_{10}(p)$"); ax.tick_params(axis="y", labelsize=7)
-gs = gs[::-1]
-names = [s.replace("_", " ").replace("GOBP ", "GO ").lower() for s in gs.FULL_NAME]
-names = [n if len(n) <= 45 else n[:43] + "..." for n in names]
-axes[2].barh(names, -np.log10(gs.P),
-             color=[COL["Vascular"] if s else COL["grey1"] for s in gs.significant])
-axes[2].axvline(-np.log10(gs.bonferroni_threshold.iloc[0]), color="#999", ls="--", lw=0.7)
-axes[2].set_title("Cortical factor: top MAGMA gene sets", fontsize=9, color=COL["Vascular"])
-axes[2].set_xlabel(r"$-\log_{10}(p)$"); axes[2].tick_params(axis="y", labelsize=7)
-fig.tight_layout()
-save(fig, "fig_mvgwas_magma")
-print("All figures in", out)
+print("All figures in", fig_dir)

@@ -11,7 +11,7 @@
 #   data/gsem/all_traits/ldsc_output_all_traits.rds   (+ the ldsc() log)
 #
 # Then make the tables and heatmap with:
-#   Rscript scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds results/ldsc_all_traits
+#   Rscript scripts/02_ldsc/ldsc_summary.R data/gsem/all_traits/ldsc_output_all_traits.rds outputs/02_ldsc/all_traits
 #
 # Run from the project root.
 # =============================================================================

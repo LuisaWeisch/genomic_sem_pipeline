@@ -5,7 +5,7 @@
 # Vascular factor) or a link specific to TIA (MA and TIA share a residual)?
 # Observed rg: MA-TIA 0.38, but MA-CES/SVS/LAS all ~0 (-0.03, -0.01, -0.03).
 #
-#   Rscript scripts/genomicSEM.R config/gsem_subtypes_altmodels.yaml
+#   Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes_altmodels.yaml
 #
 # ---- earlier header ----
 #
@@ -14,10 +14,10 @@
 # cases, so IS and its subtypes are not independent traits.
 #
 # Run from the project root:
-#   Rscript scripts/genomicSEM.R config/gsem_subtypes.yaml
+#   Rscript scripts/03_genomicSEM/genomicSEM.R config/gsem_subtypes.yaml
 #
 # Outputs go to their own folders, so the core (IS) results in data/gsem/ and
-# outputs/gsem_models/ (used by the mvGWAS scripts) are not overwritten.
+# outputs/03_gsem/primary/ (used by the mvGWAS scripts) are not overwritten.
 
 genomic_sem:
   traits:
@@ -34,7 +34,7 @@ genomic_sem:
     type: genetic_correlations
     output_prefix: subtypes_alt_migraine_rg
     output_dir: data/gsem/subtypes_alt
-    model_dir: outputs/gsem_models_subtypes_alt
+    model_dir: outputs/03_gsem/subtypes_alt
     log_file: data/gsem/subtypes_alt/subtypes_alt_migraine_models.log
 
   trait_labels:

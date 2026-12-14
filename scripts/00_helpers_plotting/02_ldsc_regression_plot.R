@@ -36,8 +36,8 @@ library(data.table)
 # -----------------------------------------------------------------------------
 work_dir <- getwd()
 ld_dir   <- file.path(work_dir, "data/reference/eur_w_ld_chr")
-out_dir  <- file.path(work_dir, "results/02_ldsc")
-dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+out_dir  <- file.path(work_dir, "outputs/02_ldsc")
+dir.create(file.path(out_dir, "figures"), showWarnings = FALSE, recursive = TRUE)
 
 traits <- c(
   MA  = "data/munging/migraine_aura.sumstats.gz",
@@ -68,7 +68,7 @@ cat("M =", M, "\n")
 # -----------------------------------------------------------------------------
 # 3. One panel per trait
 # -----------------------------------------------------------------------------
-png(file.path(out_dir, "ldsc_regression_plot.png"), width = 1600, height = 1400, res = 160)
+png(file.path(out_dir, "figures", "ldsc_regression_plot.png"), width = 1600, height = 1400, res = 160)
 par(mfrow = c(2, 2))
 
 summary_table <- list()

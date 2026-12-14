@@ -10,12 +10,12 @@
 # 2. lambda_GC per factor
 # 3. Loci: genome-wide significant SNPs (p < 5e-8) grouped into loci with a
 #    simple distance rule (+/- 500 kb around the strongest SNP). This is a
-#    first pass; proper LD clumping (FUMA or PLINK) comes next.
+#    first pass; proper LD clumping (PLINK) comes next.
 #    Each locus is flagged as heterogeneous if its lead SNP has Q_SNP p < 5e-8
 #    (the SNP does not act through the factor).
 # 4. Manhattan + QQ plot per factor
 #
-# Output: results/03_mvgwas/
+# Output: outputs/04_mvgwas/
 # =============================================================================
 
 library(data.table)
@@ -23,8 +23,8 @@ library(qqman)
 
 args <- commandArgs(trailingOnly = TRUE)
 root <- if (length(args) >= 1) args[1] else getwd()
-out_dir <- file.path(root, "results/03_mvgwas")
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+out_dir <- file.path(root, "outputs/04_mvgwas")
+dir.create(file.path(out_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
 
 gw_p      <- 5e-8   # genome-wide significance
 window_bp <- 5e5    # +/- 500 kb defines one locus
@@ -77,14 +77,14 @@ for (factor in c("Migraine", "Vascular")) {
 
   # --- 4. plots ---
   # Manhattan: lead SNPs of heterogeneous loci are highlighted
-  png(file.path(out_dir, paste0("manhattan_", factor, ".png")), width = 2400, height = 1000, res = 200)
+  png(file.path(out_dir, "figures", paste0("manhattan_", factor, ".png")), width = 2400, height = 1000, res = 200)
   manhattan(dt, chr = "CHR", bp = "BP", p = "Pval_Estimate", snp = "SNP",
             highlight = loci[heterogeneous == TRUE, SNP],
             suggestiveline = FALSE, genomewideline = -log10(gw_p),
             main = paste0(factor, " factor (multivariate GWAS, model 5)"))
   dev.off()
 
-  png(file.path(out_dir, paste0("qq_", factor, ".png")), width = 1200, height = 1200, res = 200)
+  png(file.path(out_dir, "figures", paste0("qq_", factor, ".png")), width = 1200, height = 1200, res = 200)
   qq(dt$Pval_Estimate, main = sprintf("%s factor, lambda_GC = %.3f", factor, lambda))
   dev.off()
 }
