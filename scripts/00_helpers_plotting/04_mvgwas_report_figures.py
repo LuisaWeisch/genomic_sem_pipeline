@@ -259,6 +259,110 @@ cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.025, pad=0.02)
 cb.set_label("Input GWAS Z, aligned to the factor-increasing allele", fontsize=7)
 save(fig, "fig_mvgwas_direction_heatmap")
 
+# Horizontal version of Figure 4: traits as rows, loci as columns
+fig, ax = plt.subplots(figsize=(13, 3))
+im = ax.imshow(np.clip(Z.T, -8, 8), cmap="RdBu_r", norm=TwoSlopeNorm(0, -8, 8), aspect="auto")
+for i in range(Z.shape[0]):
+    for j in range(Z.shape[1]):
+        ax.text(i, j, f"{Z[i, j]:.1f}", ha="center", va="center", fontsize=6.5,
+                color="white" if abs(Z[i, j]) > 5 else "black")
+ax.set_yticks(range(4)); ax.set_yticklabels(["MA", "MO", "IS", "TIA"])
+ax.set_xticks(range(len(h)))
+ax.set_xticklabels([g + (" *" if het else "") for g, het in zip(h.gene, h.heterogeneous)],
+                   fontsize=7.5, style="italic", rotation=45, ha="right", rotation_mode="anchor")
+ax.axvline(nm - 0.5, color="black", lw=1.2)
+ax.text((nm - 1) / 2, -0.65, "Migraine factor", color=COL["Migraine"], ha="center", va="bottom", fontsize=8, weight="bold")
+ax.text(nm + (len(h) - nm - 1) / 2, -0.65, "Cortical factor", color=COL["Vascular"], ha="center", va="bottom", fontsize=8, weight="bold")
+for spine in ax.spines.values(): spine.set_visible(False)
+cb = fig.colorbar(im, ax=ax, orientation="vertical", fraction=0.015, pad=0.01)
+cb.set_label("Input GWAS Z, aligned to the\nfactor-increasing allele", fontsize=7)
+save(fig, "fig_mvgwas_direction_heatmap_horizontal")
+
+# -----------------------------------------------------------------------------
+# Figure 4b. Input p values: at the lead SNP vs best SNP within +/- 500 kb
+# -----------------------------------------------------------------------------
+# Question: does the strongest input signal at a locus come from the lead SNP
+# itself, or from another SNP nearby?
+#   left  panel = p value of each input GWAS AT the lead SNP
+#   right panel = smallest p value of each input GWAS within +/- 500 kb
+# If a trait is strong on the right but weak on the left, its signal comes from
+# a different SNP and may belong to a neighbouring locus.
+# Input:  h (lead SNPs sorted as in Figure 4), inp (input GWAS), pos (positions)
+# Output: fig_mvgwas_lead_vs_window.pdf/.png and lead_vs_window_p.tsv
+WINDOW = 5e5                                # same window as minP_* above
+
+# 1. For every locus and trait: p at the lead SNP, best SNP in the window,
+#    its p value and its distance to the lead SNP
+rows = []
+for t in traits:
+    dp = inp[t][["SNP", "P"]].merge(pos, on="SNP")
+    p_at = dp.set_index("SNP").P
+    for _, r in h.iterrows():
+        w = dp[(dp.CHR == r.CHR) & (abs(dp.BP - r.BP) < WINDOW)]
+        best = w.loc[w.P.idxmin()]
+        rows.append({"factor": LABEL[r.factor], "lead_SNP": r.lead_SNP, "gene": r.gene,
+                     "trait": t.upper(), "p_lead": p_at[r.lead_SNP],
+                     "best_SNP": best.SNP, "p_window": best.P,
+                     "distance_kb": round((best.BP - r.BP) / 1000, 1)})
+cmp_p = pd.DataFrame(rows)
+
+# 2. Reshape to loci x traits, in the same order as Figure 4
+order = [t.upper() for t in traits]
+P_lead = cmp_p.pivot(index="lead_SNP", columns="trait", values="p_lead").loc[h.lead_SNP, order].values
+P_win = cmp_p.pivot(index="lead_SNP", columns="trait", values="p_window").loc[h.lead_SNP, order].values
+
+# 3. Flag surprises: a trait that does NOT belong to the factor (MA/MO for the
+#    Cortical factor, IS/TIA for the Migraine factor) is the strongest trait at
+#    the locus, or is genome-wide significant.
+#    (MA cross-loads on the Cortical factor, so a flagged MA is not an error.)
+is_mig = (h.factor == "Migraine").values
+other = np.where(is_mig[:, None], [False, False, True, True], [True, True, False, False])
+def surprise(P):
+    strongest = P == P.min(axis=1, keepdims=True)
+    return other & (strongest | (P < GW))
+flag_lead, flag_win = surprise(P_lead), surprise(P_win)
+
+tab = cmp_p.copy()
+key = {(s, t): (i, j) for i, s in enumerate(h.lead_SNP) for j, t in enumerate(order)}
+tab["surprise_lead"] = [flag_lead[key[k]] for k in zip(tab.lead_SNP, tab.trait)]
+tab["surprise_window"] = [flag_win[key[k]] for k in zip(tab.lead_SNP, tab.trait)]
+tab.to_csv(os.path.join(out, "lead_vs_window_p.tsv"), sep="\t", index=False)
+print("Surprising signals at the lead SNP:", int(flag_lead.sum()),
+      "| within the window:", int(flag_win.sum()))
+print(tab[tab.surprise_lead | tab.surprise_window].to_string(index=False))
+
+# 4. Draw both heatmaps side by side (colour = -log10 p, capped at 12)
+fig, axes = plt.subplots(1, 2, figsize=(7, 9.5), sharey=True)
+for ax, P, flag, title in [(axes[0], P_lead, flag_lead, "At the lead SNP"),
+                           (axes[1], P_win, flag_win, r"Best SNP within $\pm$500 kb")]:
+    lp = -np.log10(P)
+    im = ax.imshow(np.clip(lp, 0, 12), cmap="Blues", vmin=0, vmax=12, aspect="auto")
+    for i in range(lp.shape[0]):
+        for j in range(lp.shape[1]):
+            ax.text(j, i, f"{lp[i, j]:.1f}", ha="center", va="center", fontsize=7,
+                    color="white" if lp[i, j] > 7.2 else "black",
+                    weight="bold" if P[i, j] < GW else "normal")
+            if flag[i, j]:
+                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False,
+                                           edgecolor=COL["het"], lw=2, zorder=5))
+    ax.set_xticks(range(4)); ax.set_xticklabels(order)
+    ax.xaxis.tick_top()
+    ax.set_title(title, fontsize=9)
+    ax.axhline(is_mig.sum() - 0.5, color="black", lw=1.2)
+    for spine in ax.spines.values(): spine.set_visible(False)
+axes[0].set_yticks(range(len(h)))
+axes[0].set_yticklabels([g + (" *" if het else "") for g, het in zip(h.gene, h.heterogeneous)],
+                        fontsize=7, style="italic")
+axes[1].tick_params(axis="y", length=0)
+axes[1].text(3.65, (is_mig.sum() - 1) / 2, "Migraine\nfactor", color=COL["Migraine"],
+             va="center", fontsize=8, weight="bold")
+axes[1].text(3.65, is_mig.sum() + (~is_mig).sum() / 2, "Cortical\nfactor", color=COL["Vascular"],
+             va="center", fontsize=8, weight="bold")
+cb = fig.colorbar(im, ax=axes, orientation="horizontal", fraction=0.025, pad=0.02)
+cb.set_label(r"Input GWAS $-\log_{10}(p)$. Bold: p < 5e-8. Red box: trait of the other factor "
+             "is strongest or p < 5e-8", fontsize=7)
+save(fig, "fig_mvgwas_lead_vs_window")
+
 # -----------------------------------------------------------------------------
 # Figure 5. Cross-factor lookup: effect of each lead SNP on both factors
 # -----------------------------------------------------------------------------
